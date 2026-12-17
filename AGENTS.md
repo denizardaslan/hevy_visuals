@@ -16,5 +16,4 @@ Read [README.md](README.md), [decisions](docs/DECISIONS.md) and the relevant [mi
 - Keep tasks small. Update the milestone checklist when work is verified. Record remaining blockers and the next useful test. For visual changes, review actual playback on a narrow phone viewport and desktop. Identify simulated versus physical device testing.
 - Test repeat playback, backwards seeking and incomplete data when changing timeline logic. Check reduced motion and legibility when changing the camera or animation.
 - Append material decisions to the log with a date, status, reason and consequences. Reference a superseded entry by ID so the history survives. Keep proposals separate from approved scope.
-- Check the current [competition sources](docs/COMPETITION.md) before review or release. A task in the roadmap does not authorize external submission, posting or spending.
 - In handoffs, list what changed, what was verified and what remains untested.
