@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { figure, readMorphs } from '../study/figure.js'
 import { regions } from '../study/regions.js'
-import { frame, end } from '../study/story.js'
+import { frame, end, comparisons } from '../study/story.js'
 
 const file = readFileSync(new URL('../study/figure.bin', import.meta.url))
 const anatomy = readFileSync(new URL('../study/anatomy.bin', import.meta.url))
@@ -162,4 +162,23 @@ test('baked muscle fields have graduated shoulder, chest, rib and back edges', (
     // A single triangle must not switch directly from untrained to saturated.
     assert.ok(largestJump < 150, group + ' jumps by ' + largestJump)
   }
+})
+
+
+test('the full demo comparison includes every measured site beyond the three close-ups', () => {
+  assert.deepEqual(comparisons.map(c => c.id), ['arm', 'chest', 'thigh'])
+  const { shape } = frame(end)
+  assert.deepEqual(Object.keys(shape).sort(), Object.keys(regions).sort())
+  assert.deepEqual(frame(end, true).shape, shape)
+  model.update(shape, null, true)
+  const latest = position.array.slice()
+  for (const id of Object.keys(regions)) {
+    assert.ok(shape[id] !== 0, id)
+    model.update({ ...shape, [id]: 0 }, null, true)
+    assert.ok(position.array.some((v, i) => Math.abs(v - latest[i]) > 0.01), id)
+  }
+  model.update({}, null, true)
+  assert.deepEqual(position.array, rest.array)
+  model.update(shape, null, true)
+  assert.deepEqual(position.array, latest)
 })

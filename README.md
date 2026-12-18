@@ -4,7 +4,7 @@
 
 An independent, mobile-first web companion for Hevy. Press play to see the sculpture turn nine times through two years of sample training. Resting areas stay silver-gray. Trained muscles glow red from inside, with fibre lines along each muscle. More sets or heavier loads on the same lift make the glow brighter. The map blends from one completed calendar week to the next. Recorded circumferences drive the shape.
 
-**Milestone 2 replay preview · December 18, 2026.** The first 132 seconds cover two years of fictional training. The date advances while 73 medallions with Rive artwork rise behind the figure. Pausing shows the exact date. The sculpture stops facing forward, then compares the first and latest measurements of the right upper arm, chest and left thigh. Hold the comparison button at the end to compare the whole silhouette. The 2½-minute preview needs WebGL 2 and works offline without an account.
+**Milestone 2 replay preview · December 18, 2026.** The first 132 seconds cover two years of fictional training. The date advances while 73 medallions with Rive artwork rise behind the figure. Pausing shows the exact date. The sculpture stops facing forward, then compares the first and latest measurements of the right upper arm, chest and left thigh. Hold the comparison button at the end to compare all 14 measured regions in the demo, including both sides. The 2½-minute preview needs WebGL 2 and works offline without an account.
 
 ## Run the study
 
