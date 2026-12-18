@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+
+.local-tools/
+node_modules/
+study/vendor/
+/Sculpt.html
+__pycache__/
+/Sculpt-study.mp4
+/Sculpt-regions.png
+
+/art/medal/build/
+
+/art/glint/build/
+
+/Sculpt-detail.png

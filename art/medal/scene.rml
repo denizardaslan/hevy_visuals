@@ -1,0 +1,112 @@
+<Rive version="1" kind="fragment">
+  <Artboard name="Sculpt medal" width="192" height="192" styleId="0:5" defaultStateMachineId="0:7" id="0:2">
+    <LayoutComponentStyle name="Artboard style" id="0:5"/>
+    <Node name="Polished rim" x="96" y="96">
+      <Node name="Edge light" id="0:20">
+        <Shape name="Glint" y="-76" id="0:21">
+          <Star points="4" innerRadius="0.23" width="35" height="38" name="Spark"/>
+          <Fill name="Light"><SolidColor colorValue="FFFFFFEE"/></Fill>
+        </Shape>
+        <Shape name="Highlight">
+          <Ellipse width="152" height="152"/>
+          <Stroke thickness="4" cap="round">
+            <SolidColor colorValue="FFFFF5C9"/>
+            <TrimPath start="0" end="0.102" offset="0.953"/>
+          </Stroke>
+        </Shape>
+        <Shape name="Reflection">
+          <Ellipse width="152" height="152"/>
+          <Stroke thickness="3" cap="round">
+            <SolidColor colorValue="EEFFF5C9"/>
+            <TrimPath start="0" end="0.05" offset="0.48"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Shape name="Fine border">
+        <Ellipse width="122" height="122"/>
+        <Stroke thickness="2">
+          <LinearGradient startX="-40" startY="-40" endX="38" endY="55">
+            <GradientStop position="0" colorValue="FFBB6321"/>
+            <GradientStop position="0.55" colorValue="FFFCD895"/>
+            <GradientStop position="1" colorValue="FFDB913A"/>
+          </LinearGradient>
+        </Stroke>
+      </Shape>
+      <Shape name="Engraving" id="0:22">
+        <Ellipse width="133" height="133"/>
+        <Stroke thickness="6">
+          <SolidColor colorValue="CCFEC976"/>
+          <DashPath><Dash length="1.9"/><Dash length="6.8"/></DashPath>
+        </Stroke>
+      </Shape>
+      <Shape name="Recessed enamel">
+        <Ellipse width="143" height="143"/>
+        <Fill>
+          <RadialGradient startX="-32" startY="-42" endX="15" endY="66">
+            <GradientStop position="0" colorValue="FF885329"/>
+            <GradientStop position="0.6" colorValue="FF45210B"/>
+            <GradientStop position="1" colorValue="FF28120D"/>
+          </RadialGradient>
+        </Fill>
+      </Shape>
+      <Shape name="Gold bevel" id="0:23">
+        <Ellipse width="159" height="159"/>
+        <Fill>
+          <LinearGradient startX="-48" startY="-67" endX="49" endY="70">
+            <GradientStop position="0" colorValue="FFFFE2A1"/>
+            <GradientStop position="0.13" colorValue="FFFFF2BD"/>
+            <GradientStop position="0.32" colorValue="FFBB6525"/>
+            <GradientStop position="0.42" colorValue="FFFFBB50"/>
+            <GradientStop position="0.59" colorValue="FFFFF1B3"/>
+            <GradientStop position="0.78" colorValue="FFAC4F10"/>
+            <GradientStop position="1" colorValue="FFFFDC74"/>
+          </LinearGradient>
+        </Fill>
+        <Stroke thickness="1.5"><SolidColor colorValue="FFFFFFC8"/></Stroke>
+      </Shape>
+      <Shape y="4" name="Lower edge">
+        <Ellipse width="159" height="159"/>
+        <Fill><SolidColor colorValue="FF83461D"/></Fill>
+      </Shape>
+    </Node>
+    <StateMachine name="Light" id="0:7">
+      <StateMachineLayer name="Reflections">
+        <AnyState/><ExitState/>
+        <EntryState><StateTransition stateToId="0:12"/></EntryState>
+        <AnimationState animationId="0:6" id="0:12"/>
+      </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation duration="192" loopValue="loop" name="Orbit" id="0:6">
+      <KeyedObject objectId="0:20">
+        <KeyedProperty property="rotation">
+          <KeyFrameDouble value="-0.7" interpolationType="linear"/>
+          <KeyFrameDouble frame="192" value="5.5831853"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:21">
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="1" interpolationType="linear"/>
+          <KeyFrameDouble value="0.08" frame="28" interpolationType="linear"/>
+          <KeyFrameDouble value="1" frame="64" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="93" interpolationType="linear"/>
+          <KeyFrameDouble value="0.85" frame="121" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="157" interpolationType="linear"/>
+          <KeyFrameDouble value="1" frame="192"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:22">
+        <KeyedProperty property="rotation">
+          <KeyFrameDouble value="0" interpolationType="linear"/>
+          <KeyFrameDouble value="-0.785398" frame="192"/>
+        </KeyedProperty>
+      </KeyedObject>
+      <KeyedObject objectId="0:23">
+        <KeyedProperty property="rotation">
+          <KeyFrameDouble value="0" interpolationType="linear"/>
+          <KeyFrameDouble value="0.75" frame="96" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="192"/>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+  </Artboard>
+</Rive>

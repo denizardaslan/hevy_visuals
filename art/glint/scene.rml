@@ -1,0 +1,45 @@
+<Rive version="1" kind="fragment">
+  <Artboard width="128" height="128" name="Measuring light" styleId="0:5" defaultStateMachineId="0:7" id="0:2">
+    <LayoutComponentStyle id="0:5"/>
+    <Node name="Glint" x="64" y="64">
+      <Shape name="Horizontal streak">
+        <Star width="126" height="42" points="4" innerRadius=".09"/>
+        <Fill><SolidColor colorValue="FFFFF9E2"/></Fill>
+      </Shape>
+      <Shape name="Refraction" rotation="0.75" id="0:21">
+        <Star width="67" height="67" points="4" innerRadius=".086"/>
+        <Fill><SolidColor colorValue="FFFFE6A1"/></Fill>
+      </Shape>
+      <Shape name="Bloom">
+        <Ellipse width="128" height="128"/>
+        <Fill><RadialGradient startX="0" startY="0" endX="64" endY="0">
+          <GradientStop position="0" colorValue="FFFFFFFF"/>
+          <GradientStop position=".12" colorValue="FFFFEDBB"/>
+          <GradientStop position=".28" colorValue="BFFFBE55"/>
+          <GradientStop position=".58" colorValue="52FF7E0B"/>
+          <GradientStop position="1" colorValue="00FF7100"/>
+        </RadialGradient></Fill>
+      </Shape>
+    </Node>
+    <Fill><SolidColor colorValue="FF000000"/></Fill>
+    <StateMachine name="Flare" id="0:7">
+      <StateMachineLayer name="Pulse">
+        <AnyState/><ExitState/><EntryState><StateTransition stateToId="0:12"/></EntryState>
+        <AnimationState animationId="0:6" id="0:12"/>
+      </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation duration="48" loopValue="loop" name="Twinkle" id="0:6">
+      <KeyedObject objectId="0:21">
+        <KeyedProperty property="rotation">
+          <KeyFrameDouble value="0" interpolationType="linear"/>
+          <KeyFrameDouble frame="48" value="1.5707963"/>
+        </KeyedProperty>
+        <KeyedProperty property="opacity">
+          <KeyFrameDouble value="0" interpolationType="linear"/>
+          <KeyFrameDouble value="1" frame="24" interpolationType="linear"/>
+          <KeyFrameDouble value="0" frame="48"/>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+  </Artboard>
+</Rive>

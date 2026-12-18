@@ -1,6 +1,6 @@
 # Technical plan
 
-Design proposal, December 17, 2026. The stack and integration details are untested. See [decisions P02–P06](DECISIONS.md).
+The production architecture remains a proposal. The [local replay](M2.md) uses plain JavaScript, Three.js and local Rive artwork. See [decisions D26–D34](DECISIONS.md) for the current playback rules. A dependency-free local Node server (`server/`, D40) adds private personal playback on loopback. It is a stepping stone and does not settle the hosted stack below.
 
 ## Architecture
 
@@ -20,10 +20,10 @@ If dated circumferences are unavailable, flag the impact on personal replay befo
 ## Replay rules
 
 1. Normalize timestamps, units and side identifiers. Keep recorded precision for display. Preserve missing fields. Deduplicate paginated events and use a stable order for equal timestamps.
-2. Convert either source to dated workout highlights and sparse measurement records. Treat the first valid circumference for each region as its reference. Hold the last observation until another is recorded.
+2. Convert either source to dated workout highlights and sparse measurement records. Treat the first valid circumference for each region as its reference. Interpolate the illustration between actual readings of the same site and side. Hold the last shape after the final reading and use discrete readings for reduced motion.
 3. Prototype a bounded mapping from relative circumference change to regional mesh deformation. A tape reading cannot determine a unique 3D shape. Validate the range visually, avoid disproportionate exaggeration and preserve the exact numeric label.
-4. Drive a separate transient lighting layer from known exercises. Unknown exercises can keep their captions without guessing a region.
-5. Derive each frame from playback time. Scrubbing backwards must remove future measurements. Compare first and latest valid readings only where a comparison exists. Restore the latest state on release, cancellation or focus loss.
+4. Aggregate sets and relative loads of known exercises once per Monday–Sunday week. Interpolate from the previous map after the week closes, including weeks with no workouts. Compare a load only with a prior reference for the same exercise. Leave unmapped exercises out of the heatmap. Keep the date as the only caption during the turn.
+5. Derive each frame from playback time. Scrubbing backwards must restore the interpolated shape for that time and exclude future workouts from the heatmap and statistics. Compare first and latest valid readings only where a comparison exists. Restore the latest state on release, cancellation or focus loss.
 
 Test with the [motion study](EXPERIENCE.md), simultaneous entries, mixed units, one-sided data, long gaps, duplicate records, empty history and dense multi-year histories. Test real mobile performance, asset loading, resize and background/resume. Provide a clear fallback when 3D rendering fails.
 

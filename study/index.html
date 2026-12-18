@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <!-- Muscle surface adapted for Sculpt by cylindrical projection of
+       Muscle Atlas by BeastX889, Z-Anatomy and BodyParts3D © The Database
+       Center for Life Science. Map and adaptations licensed CC BY-SA 4.0.
+       https://github.com/BeastX889/muscle-atlas-3d
+       https://www.z-anatomy.com/ https://creativecommons.org/licenses/by-sa/4.0/ -->
+  <title>Sculpt · Training replay</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <strong
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 15Q7 3 22 4M4 22Q8 10 27 10M8 28Q12 17 28 17" /></svg
+        >Sculpt</strong
+      ><span id="account-area"
+        ><span id="source"
+          ><span></span><span class="sep"></span><span></span></span
+        ><button id="account" hidden>Connect Hevy</button></span
+      >
+    </header>
+    <section>
+      <div id="sky" aria-hidden="true"></div>
+      <div id="medals" aria-hidden="true"></div>
+      <span class="sr-only" id="stats"></span>
+      <div id="totals" aria-live="polite" hidden></div>
+      <canvas
+        aria-label="Illustrative sculpture based on recorded circumferences"
+      ></canvas>
+
+      <p id="error" hidden>
+        The sculpture needs WebGL 2. Enable hardware acceleration and reload.
+      </p>
+    </section>
+    <footer>
+      <div id="title" aria-live="polite">
+        <h1></h1>
+        <p id="notice" hidden>
+          <span></span>
+          <button id="retry" hidden>Try again</button>
+          <a id="watch" href="/?demo">Watch the demo</a>
+        </p>
+        <p id="reading" hidden>
+          <span id="initial"></span><span id="arrow" aria-hidden="true">→</span
+          ><span id="final"></span><b></b>
+        </p>
+      </div>
+      <div class="controls">
+        <button id="play" aria-label="Play" disabled>
+          <svg viewBox="0 0 24 24"><path /></svg>
+        </button>
+        <div id="track">
+          <input
+            type="range"
+            aria-label="Replay time"
+            min="0"
+            max="150"
+            step="0.01"
+            value="0"
+            disabled
+          />
+        </div>
+        <button id="compare" hidden aria-pressed="false">
+          Hold to compare
+        </button>
+        <button id="speed" aria-label="Playback speed, 1×">1×</button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="consent" aria-labelledby="consent-title">
+    <form method="dialog">
+      <h2 id="consent-title">Connect Hevy</h2>
+      <p id="consent-oauth">
+        Hevy will ask you to allow read-only access to your workouts, exercise
+        list and body measurements. Hevy also shares your username and profile
+        picture. Sculpt doesn’t use them.
+      </p>
+      <p id="consent-key" hidden>
+        This local server reads your workouts, exercise list and body
+        measurements with the personal API key in its settings.
+      </p>
+      <p>
+        Your data stays in this computer’s memory and is only shown in this
+        browser. It is deleted when you disconnect, after two idle hours or
+        when the server stops. Workouts light the figure. Only recorded
+        circumferences change its shape.
+      </p>
+      <p class="fine">
+        Sculpt is an independent project, not made or endorsed by Hevy.
+      </p>
+      <div>
+        <button value="cancel">Cancel</button>
+        <button value="continue" class="primary">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="player.js"></script>
+</html>

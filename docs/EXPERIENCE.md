@@ -4,7 +4,7 @@
 
 ## Composition
 
-Use a near-black stage, soft directional light, a matte neutral figure with subtle muscle definition, crisp sans-serif type and one blue accent. Give the body roughly 70–80% of the available height where space allows. Keep the outline clear against the background. Avoid decorative particles, panels and persistent labels.
+Use a near-black stage, soft directional light, a satin silver figure with subtle muscle definition and cool rim lighting, crisp sans-serif type and one blue accent. Give the body roughly 70–80% of the available height where space allows. Keep the outline clear against the background. Avoid decorative particles, panels and persistent labels.
 
 On a phone the timeline sits within thumb reach above the safe area. On desktop, keep the same centered composition with comfortable margins. Extra width is space for the sculpture and measurement callouts.
 
@@ -12,15 +12,27 @@ On a phone the timeline sits within thumb reach above the safe area. On desktop,
 
 | First visit | Playback | Comparison |
 | --- | --- | --- |
-| Sculpt | 14 March 2025 · 78.4 kg if recorded | January 2024 – December 2025 |
-| Resting figure | Illuminated figure | Latest figure with faint initial outline |
-| Watch your training take shape. | Bench Press · 80 kg × 8 | Hold to see before |
-| Connect with Hevy · Try demo | Timeline with dated markers | 248 workouts · 2 years |
+| Sculpt | March 2025 | January 2024 – December 2025 |
+| Resting figure | Rotating figure with a training heatmap | Latest figure with faint initial outline |
+| Watch your training take shape. | Rising workout medallions | Hold to see before |
+| Connect with Hevy · Try demo | Timeline with measurement markers | 248 workouts · 2 years |
 | Independent Hevy companion · Privacy | Replay · Play/Pause · Speed | Replay |
 
 All figures above are sample copy. Keep the demo visibly labeled throughout. On connection, explain read access before redirecting to Hevy. On return, fade the text into playback controls while keeping the sculpture in place.
 
-## First motion study
+## Current replay · Turn and comparison
+
+Start from the front. Rotate the sculpture and its contact shadows together. Aim for one revolution about every 15 seconds (1.75× the earlier 26), rounding to whole turns (D39). Use a short ramp at the beginning and end, then keep the speed steady in between. The date sits alone above the timeline. During playback show month and year for readability. Pause or seek for the exact date. Keep the primary camera wide and let the heat travel with the muscles. Blend training activity into a silver-gray surface, preserving muscle contours and a continuous reflection across the collarbones and ribs. Trained muscles glow from inside along their fibres: deep crimson for lighter work, bright scarlet for higher recent set counts or heavier loads on the same exercise (D37, D38). Group training by Monday–Sunday weeks. Blend smoothly to each completed week over about one second, then hold briefly. A week with no training fades back to the resting silver-gray. Reserve gold on the figure for the measurement reveal.
+
+Keep duration, training totals and earned records on the rising medallions. Maintain upright numbers and labels as the metal tips and the rim catches light. Fade near the top. Finish the flight of every medal before the comparisons.
+
+Between each pair of valid readings for the same site and side, ease toward the later size. This is illustrative interpolation. Missing readings cannot start a new curve. Keep geometry independent of the heatmap.
+
+Finish the last turn facing forward and let the heat fade. Select one comparison each for arms, torso and legs, skipping groups with no comparable change. The demo uses the largest absolute change in centimetres in each group. Glide to the first site and hold the initial measurement. Move the Rive glint around the tape while the region changes size. Keep the old contour in view, emphasize the new reading and reveal the signed difference. Move directly to the next region. Return to full height once for the final hold-to-compare.
+
+Reduced motion keeps the figure and camera facing forward, uses static medals, and switches directly between measured states.
+
+## Original motion study
 
 These are fictional records for testing, in chronological order. Use them to judge the effect before building the full replay.
 
@@ -38,8 +50,8 @@ Use the brief camera move and the previous outline to reveal small differences. 
 
 ## Editing the replay
 
-- Compress inactive time and group dense training days. Keep dates truthful. Feature one readable lift at a time. Avoid flashing through every set.
-- For simultaneous measurements, use one camera move or stay wide. Update all recorded regions together. Avoid rapid jumps between body parts.
+- Advance through the calendar at a steady rate so long breaks are visible. Show individual records on medallions and combine recent sets in the heatmap.
+- Keep measurement dates wide during the rotation. Save close-ups for the first-to-latest comparisons.
 - While scrubbing, keep the camera steady. Render the state at the selected date immediately. Resume from that point.
 - Respect reduced motion. Use static framing, gentle highlighting and readable values. Support keyboard playback and an accessible toggle alternative to holding.
 - If only weight was recorded, show weight as text. If only workouts exist, play the lights. If the account is empty, explain why and offer the demo. A failed request should offer retry without labeling the history empty.
@@ -48,3 +60,7 @@ Use the brief camera move and the previous outline to reveal small differences. 
 ## Quality check
 
 Show a silent replay to a first-time viewer. Ask what caused the light, what caused the shape change and how they would compare the beginning with the end. If they confuse the two signals, revise the animation first.
+
+### Closing summary
+
+After the last comparison or training-only replay, bring two medals up on each side of the sculpture. Keep the camera fixed. Count up to workouts, working sets, gym time in whole hours and active weeks. Settle the pairs around mid-height with a continuing Rive shimmer and slight coin movement. Keep the numbers and labels fixed. Keep the sculpture silver and the values visible until replay or a backward seek. Holding compare temporarily shows the first readings. Reduced motion shows the totals immediately without movement or shine animation.

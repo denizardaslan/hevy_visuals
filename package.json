@@ -1,0 +1,22 @@
+{
+  "name": "sculpt-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "prestart": "node scripts/prepare.mjs",
+    "test": "node --test tests/*.test.js tests/*.test.mjs",
+    "test:browser": "node tests/browser.js && node scripts/offline.mjs && node tests/account.browser.mjs && node tests/personal.browser.mjs",
+    "pretest:browser": "node scripts/prepare.mjs",
+    "pretest": "node scripts/prepare.mjs",
+    "offline": "node scripts/offline.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "draco3d": "1.5.7",
+    "esbuild": "0.28.2",
+    "playwright": "1.56.1"
+  }
+}
