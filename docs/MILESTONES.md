@@ -59,6 +59,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [ ] M2.16 Make weekly heat legible. The plate version (D35) was rejected. Its replacement renders training as red light, with fibre striations and bloom (D37, D38). Reviewed in Chromium at 390 × 844 and 1280 × 800. Awaiting owner approval and a physical phone check. See [the animation plan](ANIMATION.md).
 - [x] M2.17 Replace the radial push with calibrated MakeHuman circumference targets and keep the reveal edge visible (D36). Verified by unit tests for side, calibration and extremities and by close-up frames at 390 × 844. Physical phone review is still outstanding.
 - [ ] M2.15 Compare three, five and seven turns over the sample. Return to front before comparison. Keep the weekly blends and the smooth edges from M2.14, restore neutral resting anatomy and make weekly emphasis easy to identify in blue. Verify low, high and absent activity, profile and rear views, seeking and reduced motion.
+- [x] M2.18 Drag the sculpture in either direction during training. Verify the date advances while held, faster flicks coast farther, pause allows precise inspection and seeking or replay resets the angle. Check mouse, touch, cancellation, reduced motion and frontal endings with and without measurements.
 
 **Done when** a visitor can play the sample, inspect a date, compare and replay without signing in. Seeking to a date reproduces the same data as normal playback.
 
@@ -108,4 +109,4 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [ ] M6.2 If approved by the owner, share the synthetic demo in permitted communities and collect feedback.
 - [ ] M6.3 Review ongoing hosting, API eligibility, support and deletion responsibilities after judging.
 
-**Deferred** — Drag rotation, extra PR effects and video export remain optional. Cut these first if the schedule tightens. Protect the sculpture, accurate playback, accessibility and real-account testing.
+**Deferred** — Extra PR effects and video export remain optional. Cut these first if the schedule tightens. Protect the sculpture, accurate playback, accessibility and real-account testing.

@@ -64,6 +64,14 @@ canvas {
   height: 100%;
   display: block;
 }
+canvas.turnable {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+canvas.dragging {
+  cursor: grabbing;
+}
 #error {
   position: absolute;
   top: 40%;

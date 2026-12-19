@@ -1,3 +1,4 @@
+import { Rotation } from './rotation.js'
 import { personalReplay } from './personal.js'
 import { demo, timeline, frame } from './story.js'
 import { createBackdrop, createTotals } from './backdrop.js'
@@ -189,9 +190,52 @@ function difference(previous, next) {
   )
 }
 
-function draw() {
+const canvas = select('canvas')
+const rotation = new Rotation()
+let pointer
+
+function drop() {
+  rotation.drag = null
+  rotation.velocity = 0
+  if (pointer == null) return
+  if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer)
+  pointer = null
+  canvas.classList.remove('dragging')
+}
+
+canvas.onpointerdown = (e) => {
+  if (!canvas.classList.contains('turnable') || pointer != null || !e.isPrimary || e.button !== 0) return
+  canvas.setPointerCapture(e.pointerId)
+  pointer = e.pointerId
+  canvas.classList.add('dragging')
+  rotation.grab(e.clientX, e.timeStamp, Math.min(canvas.clientWidth, canvas.clientHeight))
+}
+canvas.onpointermove = (e) => {
+  if (pointer !== e.pointerId) return
+  rotation.move(e.clientX, e.timeStamp)
+  if (!running) draw()
+}
+canvas.onpointerup = (e) => {
+  if (pointer !== e.pointerId) return
+  rotation.move(e.clientX, e.timeStamp)
+  rotation.release(e.timeStamp, running && !motion.matches)
+  pointer = null
+  canvas.classList.remove('dragging')
+  if (!running) draw()
+}
+canvas.onpointercancel = canvas.onlostpointercapture = (e) => {
+  if (pointer === e.pointerId) drop()
+}
+window.addEventListener('blur', drop)
+
+function draw(delta = 0) {
   const done = time >= end
   const state = frame(time, motion.matches, tl.replay)
+  const remaining = turnEnd - time
+  const turnable = Boolean(scene && !message && remaining > 2)
+  canvas.classList.toggle('turnable', turnable)
+  if (!turnable) drop()
+  state.angle = rotation.angle(state.angle, remaining, delta, motion.matches)
   const { comparison, focus, progress } = state
   const title = message
     ? messages[message][0]
@@ -245,7 +289,7 @@ function tick(now) {
   time = Math.min(end, time + delta * rates[rate])
   last = now
   running = time < end
-  draw()
+  draw(delta)
   if (running) request = requestAnimationFrame(tick)
 }
 function toggle() {
@@ -255,6 +299,7 @@ function toggle() {
   }
   before = false
   running = !running
+  if (!running) rotation.velocity = 0
   last = performance.now()
   draw()
   if (running) request = requestAnimationFrame(tick)
@@ -263,6 +308,8 @@ play.onclick = toggle
 slider.oninput = () => {
   cancelAnimationFrame(request)
   running = false
+  drop()
+  rotation.offset = 0
   time = +slider.value
   draw()
   if (time === end) compare.focus()
@@ -296,18 +343,22 @@ document.onvisibilitychange = () => {
     if (running) toggle()
   }
 }
-motion.onchange = draw
+motion.onchange = () => {
+  drop()
+  rotation.offset = 0
+  draw()
+}
 play.disabled = slider.disabled = true
 draw()
 try {
-  scene = await createScene(select('canvas'))
+  scene = await createScene(canvas)
   new ResizeObserver(() => {
     scene.resize()
     draw()
-  }).observe(select('canvas'))
+  }).observe(canvas)
   play.disabled = slider.disabled = Boolean(message)
   // Redraw after the scene swaps the review palette (#blue).
-  addEventListener('hashchange', draw)
+  addEventListener('hashchange', () => draw())
   draw()
 } catch (error) {
   select('#error').hidden = false

@@ -107,3 +107,5 @@ Initial planning session, December 17, 2026. Accepted decisions describe product
 **D48 · Accepted, December 18, 2026.** At the owner’s request, replace D46’s volume medal with Active weeks. Use the existing workout calendar buckets to count each Monday–Sunday week containing a workout once, regardless of muscle mapping. Use the original calendar icon in the same gold rim. Preserve D47’s placement, motion and other three totals.
 
 **D49 · Accepted, December 18, 2026.** The demo lacked opposite-side readings, making the final comparison appear limited to the three featured regions. Give all 14 supported sites independent fictional first and latest readings while preserving the featured shots. Keep D08 and D12 for personal histories. A missing side stays unchanged.
+
+**D50 · Accepted, December 19, 2026.** Adopt the rotation part of P05 for training playback at the owner’s request. Supersede D21’s restriction during training only. Let viewers inspect a muscle without changing the date or speed. Keep D39’s automatic turn as the default and restore the frontal view before comparisons or totals.

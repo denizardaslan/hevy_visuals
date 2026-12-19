@@ -130,7 +130,7 @@ export async function createScene(canvas) {
   function draw(state, before, done) {
     const { shape, focus, cue, sweep, reduced, angle, heat } = state
     const view = shot(state, camera.aspect)
-    const key = JSON.stringify([state.time, before, done, reduced])
+    const key = JSON.stringify([state.time, before, done, reduced, angle])
     if (key === lastView) return
     lastView = key
     model.update(before ? {} : shape, focus, done, state.priorShape)

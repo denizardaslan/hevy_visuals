@@ -30,7 +30,7 @@ Between each pair of valid readings for the same site and side, ease toward the 
 
 Finish the last turn facing forward and let the heat fade. Select one comparison each for arms, torso and legs, skipping groups with no comparable change. The demo uses the largest absolute change in centimetres in each group. Glide to the first site and hold the initial measurement. Move the Rive glint around the tape while the region changes size. Keep the old contour in view, emphasize the new reading and reveal the signed difference. Move directly to the next region. Return to full height once for the final hold-to-compare.
 
-Reduced motion keeps the figure and camera facing forward, uses static medals, and switches directly between measured states.
+Reduced motion defaults to a frontal view without automatic rotation or camera movement, uses static medals, and switches directly between measured states.
 
 ## Original motion study
 
@@ -64,3 +64,9 @@ Show a silent replay to a first-time viewer. Ask what caused the light, what cau
 ### Closing summary
 
 After the last comparison or training-only replay, bring two medals up on each side of the sculpture. Keep the camera fixed. Count up to workouts, working sets, gym time in whole hours and active weeks. Settle the pairs around mid-height with a continuing Rive shimmer and slight coin movement. Keep the numbers and labels fixed. Keep the sculpture silver and the values visible until replay or a backward seek. Holding compare temporarily shows the first readings. Reduced motion shows the totals immediately without movement or shine animation.
+
+### Manual rotation during training
+
+Drag horizontally on the sculpture to turn it in either direction. Holding it still lets the calendar and heat continue at the chosen speed. On release, carry a quick flick briefly into the automatic turn from the new angle. While paused or using reduced motion, follow the drag directly and stop on release. Seeking and replay restore the scripted view.
+
+Apply the gesture only to the turntable, including its shadows. Reserve the final two seconds for settling to the front by the shortest offset, then lock the view for measurements and totals. With reduced motion, switch directly to the front. Keep the timeline and its keyboard controls independent.
