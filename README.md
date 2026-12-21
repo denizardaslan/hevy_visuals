@@ -2,6 +2,8 @@
 
 *Watch your training take shape.*
 
+[Open Sculpt](https://sculpt.denizaa.com/)
+
 An independent, mobile-first web companion for Hevy. The public page starts a 22-second fictional replay as soon as the sculpture loads. Resting areas stay silver-gray. Trained muscles glow red from inside, with fibre lines along each muscle. More sets or heavier loads on the same lift make the glow brighter. The map blends from one completed calendar week to the next. Recorded circumferences drive the shape.
 
 The opening spends ten seconds on training, then shows two six-second comparisons for the left upper arm and waist. Select **Connect with Hevy** in the header to load a personal replay. Add `?full` to view the original two-year, 2½-minute demo with three featured comparisons and 14 measured regions. The standalone offline build starts with the full replay ready to play. WebGL 2 is required.
@@ -29,7 +31,9 @@ The local server can play your own Hevy history in the same player. It holds you
 3. Choose **Connect Hevy**, read the notice and continue. When you return, the header reads *Your Hevy data · Private* and the replay uses your workouts and circumferences. Workouts light the figure. Only recorded circumferences change its shape.
 4. **Disconnect** clears the session. Add `?demo` to the address to watch the sample while connected. To revoke Sculpt's access entirely, remove it in Hevy's settings.
 
-For an HTTPS test deployment, follow the [hosted test setup](docs/M3.md#hosted-https-test).
+For the Cloudflare deployment and its local OAuth test, see the [Cloudflare setup](docs/M3.md#cloudflare-workers-free). For the Render fallback, see the [hosted Node test setup](docs/M3.md#hosted-https-test).
+
+For the replay and connection counters, see [usage statistics](docs/M3.md#usage-statistics).
 
 ### Workout-only playback
 

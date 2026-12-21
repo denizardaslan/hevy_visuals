@@ -33,4 +33,5 @@ Test with the [motion study](EXPERIENCE.md), simultaneous entries, mixed units, 
 - Keep personal responses out of shared caches, URLs, telemetry, fixtures and logs. Cache public static assets separately. Clear session data on disconnect. Check provider logs and backups before making retention claims.
 - Publish a privacy notice covering lawful handling of sensitive data, processors, deletion and contact details. Review [developer terms](https://developers.hevy.com/terms) before using a provider or changing data use.
 - No cross-user analytics on Hevy data, training models, selling data or default sharing. Use only synthetic data for public demos and promotion. Review permissions before adding export.
+- Usage statistics count existing service requests by default when enabled and keep only two event totals in a separate store. Honor browser opt-out. Keep Hevy history, identifiers and request metadata out of that store. See [usage statistics](M3.md#usage-statistics).
 - Test denial, expired authorization, partial retrieval, throttling and network errors. Keep demo access independent of the API. Verify a second browser cannot access another session's data.

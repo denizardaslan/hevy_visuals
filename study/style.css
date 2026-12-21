@@ -486,7 +486,17 @@ main > * {
   color: #8cc0ff;
   font-size: 13px;
 }
-#consent {
+#usage-settings {
+  min-height: 32px;
+  height: auto;
+  padding: 0 8px;
+  background: transparent;
+  color: #bac3d3;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(#consent, #usage) {
   width: min(92vw, 420px);
   border: 1px solid #2c3644;
   border-radius: 16px;
@@ -496,14 +506,14 @@ main > * {
   font-size: 15px;
   line-height: 1.45;
 }
-#consent::backdrop {
+:is(#consent, #usage)::backdrop {
   background: #03060bcc;
 }
-#consent h2 {
+:is(#consent, #usage) h2 {
   margin: 0 0 10px;
   font-size: 19px;
 }
-#consent p {
+:is(#consent, #usage) p {
   text-align: left;
   margin-bottom: 10px;
 }
@@ -511,8 +521,9 @@ main > * {
   font-size: 13px;
   color: #8d97a7;
 }
-#consent div {
+:is(#consent, #usage) form > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 16px;

@@ -6,6 +6,7 @@ import { shortDemo } from './short-demo.js'
 import { createBackdrop, createTotals } from './backdrop.js'
 import { regions } from './regions.js'
 import { createScene } from './scene.js'
+import { setupUsage } from './usage.js'
 
 const select = (s) => document.querySelector(s)
 
@@ -27,6 +28,7 @@ if (!syntheticRecording && !fromFile && !offline) {
     // Static previews have no account support.
   }
 }
+if (session?.usage === true) setupUsage()
 const messages = {
   loading: ['Loading your history…', 'Reading workouts and measurements from Hevy.'],
   empty: [

@@ -18,3 +18,7 @@ __pycache__/
 /art/glint/build/
 
 /Sculpt-detail.png
+
+/.cloudflare/
+/dist/
+.dev.vars*

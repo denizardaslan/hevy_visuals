@@ -73,10 +73,11 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 
 **Started early, December 18** — A local, loopback-only personal replay is built and tested against a synthetic fake of Hevy ([M3 notes](M3.md), D40). The live OAuth flow reaches Hevy sign-in. A separate workout-only check used the owner’s connected Hevy account. The owner reported seeing personal data after connecting. Measurement availability and exact date checks remain open.
 
-- [ ] M3.1 Register the OAuth app and configure the HTTPS callback and server secrets. Confirm actual scopes and response fields with an authorized test account. *The public Render test is live and the owner’s real-account sign-in reached the hosted callback. Exact scope and field checks remain open.*
+- [ ] M3.1 Register the OAuth app and configure the HTTPS callback and server secrets. Confirm actual scopes and response fields with an authorized test account. *The Cloudflare HTTPS callback is registered. The owner’s real-account sign-in reached the earlier Render callback. Verify real-account replay, scopes and disconnect on Cloudflare.*
 - [x] M3.1a Prepare a password-protected, single-instance HTTPS test mode. Verify the canonical callback, secure cookies, private history and disconnect against synthetic Hevy responses. See [hosted test setup](M3.md#hosted-https-test).
 - [x] M3.1b Deploy the private test over HTTPS and verify the password gate, assets, callback URL and secure cookies on the live host.
 - [x] M3.1c Open the HTTPS test URL. Verify play starts in a fresh phone and desktop browser and personal history requires a Hevy session.
+- [x] M3.1d Deploy the public replay and OAuth backend to Workers Free at `sculpt.denizaa.com`. Verify the live HTTPS route, static assets, secure cookie, registered callback, denial and unauthenticated history. Verify sign-in, long history, refresh and disconnect with synthetic data at phone and desktop widths in the local Worker runtime (D62).
 - [ ] M3.2 Normalize paginated workouts and measurements into the demo player format. Check dates and values against Hevy without storing private examples. *The normalizer and timeline processed real workouts in memory through the Hevy connector. Verify dates and two circumference readings after browser consent.*
 - [x] M3.3 Handle no history, workouts only, weight only, a single reading and incomplete regional coverage. Keep demo and personal data separate. *Verified with synthetic data in unit and browser tests. Weight is not yet shown as text (EXPERIENCE.md).*
 - [x] M3.3a Verify workout-only heat, a jump to an active week and reversible sample sizes on simulated narrow and desktop screens (D41–D42).
@@ -91,6 +92,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [x] M3.3j Replace Volume with Active weeks and verify distinct calendar weeks and label fit (D48).
 - [ ] M3.4 Test permission denial, expired sessions, API failure, retry, disconnect and deletion. Inspect logs, caches and session isolation. *All covered locally against the fake, including log scanning and a second-browser check. Real-account behaviour, Hevy-side revocation and hosted caches remain.*
 - [ ] M3.5 Publish privacy and contact information. Verify asset rights, independent branding and hosting configuration. Request integration review as soon as the complete flow is ready and authorized. *[Review answers and the notice draft](COMPETITION.md#sculpt-integration-review) are ready for completion. The public notice and review request are still open.*
+- [x] M3.5a Verify default-on replay and Hevy connection totals with private access (D64). Check opt-out, concurrency and persistence after a local Worker restart. Review settings at simulated phone and desktop widths. *Production activation awaits M3.5’s notice and hosting verification. See [usage statistics](M3.md#usage-statistics).*
 
 **Done when** a private tester can connect, verify a known change and disconnect safely. Record review status separately from competition submission.
 

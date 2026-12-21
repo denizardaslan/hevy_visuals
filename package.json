@@ -11,14 +11,20 @@
     "test:browser": "node tests/public-demo.browser.mjs && node tests/browser.js && node tests/rotation.browser.mjs && node scripts/offline.mjs && node tests/account.browser.mjs && node tests/personal.browser.mjs",
     "pretest:browser": "node scripts/prepare.mjs",
     "pretest": "node scripts/prepare.mjs",
-    "offline": "node scripts/offline.mjs"
+    "offline": "node scripts/offline.mjs",
+    "build:cloudflare": "node scripts/prepare.mjs && cf build",
+    "test:cloudflare": "npm run build:cloudflare && node tests/cloudflare.mjs"
   },
   "dependencies": {
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.1",
+    "cf": "1.2.0",
     "draco3d": "1.5.7",
     "esbuild": "0.28.2",
-    "playwright": "1.56.1"
+    "miniflare": "5.20261217.0",
+    "playwright": "1.56.1",
+    "vite": "8.4.5"
   }
 }

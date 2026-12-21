@@ -51,18 +51,6 @@ export function validTimeZone(zone) {
   }
 }
 
-function calendarDate(iso, timeZone) {
-  const time = Date.parse(iso)
-  if (!Number.isFinite(time)) return null
-  // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(time)
-}
-
 const positive = (n) => typeof n === 'number' && Number.isFinite(n) && n > 0
 
 export function muscleShares(template) {
@@ -97,6 +85,9 @@ function exercise(raw, templates) {
 
 export function normalizeWorkouts(workouts, templates, timeZone) {
   const seen = new Set()
+  const calendar = new Intl.DateTimeFormat('en-CA', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+  })
   const sorted = [...workouts]
     .filter((w) => w && Number.isFinite(Date.parse(w.start_time)))
     .sort(
@@ -120,7 +111,7 @@ export function normalizeWorkouts(workouts, templates, timeZone) {
     const minutes = span > 0 && span < 24 * 60 ? Math.round(span) : 0
     const main = exercises[0]
     rows.push({
-      date: calendarDate(w.start_time, timeZone),
+      date: calendar.format(Date.parse(w.start_time)),
       lift: main?.lift ?? 'Workout',
       ...(main?.kg ? { kg: main.kg } : {}),
       volumeKg: exercises.reduce((sum, e) => sum + e.volumeKg, 0),

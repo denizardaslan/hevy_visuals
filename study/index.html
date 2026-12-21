@@ -76,6 +76,7 @@
         <a id="recording" href="/?recording" hidden>Recording preview</a>
         <button id="download-recording" hidden>Save recording file</button>
       </div>
+      <button id="usage-settings" aria-haspopup="dialog" hidden>Usage statistics</button>
     </footer>
   </main>
   <dialog id="consent" aria-labelledby="consent-title">
@@ -91,9 +92,9 @@
         measurements with the personal API key in its settings.
       </p>
       <p>
-        Your data stays in Sculpt’s server memory and is only shown in this
-        browser. It is deleted when you disconnect, after two idle hours or
-        when the server stops. Workouts light the figure. Only recorded
+        Your replay is only sent to this browser. Sculpt uses a short-lived
+        server session for your Hevy connection and clears it when you
+        disconnect or after about two idle hours. Workouts light the figure. Only recorded
         circumferences change its shape.
       </p>
       <p class="fine">
@@ -102,6 +103,26 @@
       <div>
         <button value="cancel">Cancel</button>
         <button value="continue" class="primary">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="usage" aria-labelledby="usage-title">
+    <form method="dialog">
+      <h2 id="usage-title">Usage statistics</h2>
+      <p>
+        Sculpt counts replay opens and successful Hevy connections to understand
+        how often the service is used. Cloudflare stores two running totals and
+        receives IP addresses to deliver requests. The totals contain only numbers.
+      </p>
+      <p>
+        Statistics are on by default. Turn them off here to stop future counting
+        in this browser. Sculpt remembers that choice for up to 400 days and
+        honors Global Privacy Control.
+      </p>
+      <p id="usage-status" role="status"></p>
+      <div>
+        <button value="close" autofocus>Close</button>
+        <button type="button" id="usage-choice">Turn off</button>
       </div>
     </form>
   </dialog>

@@ -1,0 +1,4 @@
+/vendor/*
+!/vendor/three.module.min.js
+!/vendor/three.core.min.js
+!/vendor/LICENSE
