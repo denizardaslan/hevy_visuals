@@ -91,8 +91,8 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [x] M3.3i Align rising medals with the closer closing pairs and check both playback modes.
 - [x] M3.3j Replace Volume with Active weeks and verify distinct calendar weeks and label fit (D48).
 - [ ] M3.4 Test permission denial, expired sessions, API failure, retry, disconnect and deletion. Inspect logs, caches and session isolation. *All covered locally against the fake, including log scanning and a second-browser check. Real-account behaviour, Hevy-side revocation and hosted caches remain.*
-- [ ] M3.5 Publish privacy and contact information. Verify asset rights, independent branding and hosting configuration. Request integration review as soon as the complete flow is ready and authorized. *[Review answers and the notice draft](COMPETITION.md#sculpt-integration-review) are ready for completion. The public notice and review request are still open.*
-- [x] M3.5a Verify default-on replay and Hevy connection totals with private access (D64). Check opt-out, concurrency and persistence after a local Worker restart. Review settings at simulated phone and desktop widths. *Production activation awaits M3.5’s notice and hosting verification. See [usage statistics](M3.md#usage-statistics).*
+- [ ] M3.5 Verify asset rights and independent branding, then request integration review when authorized. *The [privacy notice and public contact](https://sculpt.denizaa.com/privacy) are live. See the [integration review notes](COMPETITION.md#sculpt-integration-review) for what remains.*
+- [x] M3.5a Enable default-on replay and Hevy connection totals with private access (D64, D65). Verify opt-out, concurrency and persistence after a local Worker restart. Verify the live count, the notice and the off switch at simulated phone and desktop widths. See [usage statistics](M3.md#usage-statistics).
 
 **Done when** a private tester can connect, verify a known change and disconnect safely. Record review status separately from competition submission.
 
