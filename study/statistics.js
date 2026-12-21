@@ -47,34 +47,67 @@ function statsFor(event, workouts) {
   return stats
 }
 
-// Choose actual workout dates about 1.3 seconds apart. Reserve space for
-// records and let previous flights clear during a break in training.
+// Rotate categories, then labels within each category. Treat all months
+// as one visits label so a calendar change doesn't reset the rotation.
+function category(stat) {
+  if (['flame', 'calendar'].includes(stat.icon)) return 'attendance'
+  if (['bar', 'bolt'].includes(stat.icon)) return 'volume'
+  return 'time'
+}
+
+function ordinaryStat(options, flights, milestones) {
+  const recent = flights.filter(f => !f.record).reverse()
+  const age = matches => {
+    const index = recent.findIndex(matches)
+    return index < 0 ? Infinity : index
+  }
+  const ranked = options.filter(s => !s.record).map(stat => ({
+    stat,
+    milestone: milestones.has(stat.label),
+    groupAge: age(f => category(f) === category(stat)),
+    labelAge: age(f => f.label === stat.label || (stat.icon === 'calendar' && f.icon === 'calendar')),
+  }))
+  ranked.sort((a, b) => b.milestone - a.milestone ||
+    b.groupAge - a.groupAge || b.labelAge - a.labelAge)
+  return ranked[0]?.stat
+}
+
 export function planStats(events, turnEnd) {
   const flights = []
   const workouts = []
-  const records = events.filter((e) => e.medal)
-  for (const event of events) {
-    if (!event.lift) continue
+  const gap = 1.27
+  const eligible = events.filter(e => e.lift && e.at <= turnEnd - 4)
+  const records = eligible.filter(e => e.medal)
+  const milestones = new Set()
+  let sets = 0
+  for (const event of eligible) {
     workouts.push(event)
-    if (event.at > turnEnd - 4) break
-    if (
-      !event.medal &&
-      (event.at - (flights.at(-1)?.at ?? -2) < 1.27 ||
-        records.some((r) => r.at > event.at && r.at - event.at < 1.27))
-    )
-      continue
+    if (workouts.length % 50 === 0) milestones.add('Workouts')
+    const previous = sets
+    if (Number.isFinite(event.sets)) sets += event.sets
+    if (Math.floor(sets / 1000) > Math.floor(previous / 1000))
+      milestones.add('Total sets')
+
+    if (event.at - (flights.at(-1)?.at ?? -gap) < gap) continue
+    // Reserve space only for a record we can actually show. When the
+    // allowance is used up, even a record workout can show another stat.
+    const allowRecord = flights.slice(-4).filter(f => f.record).length < 2
+    if (allowRecord && !event.medal && !milestones.size &&
+      records.some(r => r.at >= event.at && r.at - event.at < gap)) continue
+
     const options = statsFor(event, workouts)
-    const stat = options.find(
-      (s) => s.record || !flights.slice(-5).some((f) => f.label === s.label),
-    )
-    if (stat)
-      flights.push({
-        ...stat,
-        at: event.at,
-        day: event.day,
-        life: Math.min(6.3, turnEnd - event.at),
-        id: flights.length,
-      })
+    if (!options.some(s => s.label === 'Total sets')) milestones.delete('Total sets')
+    const stat = (allowRecord && options.find(s => s.record)) ||
+      ordinaryStat(options, flights, milestones)
+    if (!stat) continue
+    milestones.delete(stat.label)
+    flights.push({
+      ...stat,
+      at: event.at,
+      day: event.day,
+      life: Math.min(6.3, turnEnd - event.at),
+      id: flights.length,
+    })
   }
   return flights
 }

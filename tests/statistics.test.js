@@ -108,3 +108,36 @@ test('active weeks include unmapped workouts, cross years and skip measurement-o
   assert.equal(totals[3].label, 'Active weeks')
   assert.equal(totals[3].value, '3')
 })
+
+test('dense records share the replay with attendance, volume and time', () => {
+  const events = Array.from({ length: 60 }, (_, i) => ({
+    day: '2026-01-01', date: '1 Jan 2026', at: i * 0.5,
+    lift: 'Lift ' + i, minutes: 45, sets: 8, reps: 80,
+    medal: { kind: 'weight', lift: 'Lift ' + i, value: 75 },
+  }))
+  const schedule = planStats(events, 34)
+  assert.equal(schedule.length, 20)
+  assert.equal(schedule.filter(f => f.record).length, 8)
+  for (const [i, f] of schedule.entries()) {
+    if (i) assert.ok(f.at - schedule[i - 1].at >= 1.27)
+    assert.ok(schedule.slice(i, i + 5).filter(s => s.record).length <= 2)
+  }
+  for (const label of ['Workouts', 'Jan visits', 'Total sets', 'Total reps', 'Session', 'Gym time'])
+    assert.ok(schedule.some(f => f.label === label), label)
+  assert.deepEqual(planStats(events, 34), schedule)
+  const later = visibleStats(schedule, 23)
+  visibleStats(schedule, 3)
+  assert.deepEqual(visibleStats(schedule, 23), later)
+  const sparse = planStats(events.map(({ minutes, sets, reps, ...row }) => row), 34)
+  assert.ok(sparse.every(f => f.record || ['flame', 'calendar'].includes(f.icon)))
+})
+
+test('crossed milestones use the actual totals at the next available workouts', () => {
+  const events = Array.from({ length: 53 }, (_, i) => ({
+    day: '2026-01-01', date: '1 Jan 2026', at: i, lift: 'Curl', sets: 20, minutes: 30,
+  }))
+  const schedule = planStats(events, 56)
+  assert.deepEqual(schedule.slice(-2).map(f => [f.at, f.label, f.value]), [
+    [50, 'Workouts', '51'], [52, 'Total sets', '1060'],
+  ])
+})
