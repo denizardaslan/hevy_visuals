@@ -76,7 +76,10 @@
         <a id="recording" href="/?recording" hidden>Recording preview</a>
         <button id="download-recording" hidden>Save recording file</button>
       </div>
-      <button id="usage-settings" aria-haspopup="dialog" hidden>Usage statistics</button>
+      <div class="site-info">
+        <a href="https://sculpt.denizaa.com/privacy">Privacy</a>
+        <button id="usage-settings" aria-haspopup="dialog" hidden>Usage statistics</button>
+      </div>
     </footer>
   </main>
   <dialog id="consent" aria-labelledby="consent-title">
@@ -86,6 +89,11 @@
         Hevy will ask you to allow read-only access to your workouts, exercise
         list and body measurements. Hevy also shares your username and profile
         picture. Sculpt doesn’t use them.
+      </p>
+      <p id="consent-privacy">
+        By choosing Continue and allowing access in Hevy, you explicitly
+        agree to Sculpt using your workouts and body measurements to create
+        your private replay. You can withdraw by disconnecting.
       </p>
       <p id="consent-key" hidden>
         This local server reads your workouts, exercise list and body

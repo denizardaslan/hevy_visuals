@@ -44,7 +44,7 @@ Request public OAuth approval for the existing **Sculpt** app in the signed-in [
 | OAuth redirect URI | `https://sculpt-https-test.onrender.com/api/auth/callback/hevy` |
 | Access | Read-only OAuth for each user's own account |
 | Hosting | Render, Frankfurt. The current live build is `03e6238`. |
-| Privacy notice and support | Pending publication and confirmation of the public contact address |
+| Privacy notice and support | [Sculpt privacy notice](https://sculpt.denizaa.com/privacy) with operator contact and browser controls |
 
 **Description to paste**
 
@@ -66,20 +66,10 @@ Request public OAuth approval for the existing **Sculpt** app in the signed-in [
 
 ### Before sending the request
 
-- Publish a privacy page with the confirmed operator and support contact, purposes, lawful bases and any applicable condition for measurement data, hosting and transfer details, retention, and access, deletion and withdrawal instructions. Confirm the Render data-processing terms for this service and the actual request-log behavior before describing either. See §8–9 of the [Hevy API Developer Terms](https://developers.hevy.com/terms) and the [Render Data Processing Addendum](https://render.com/dpa).
+- Include the [Sculpt privacy notice](https://sculpt.denizaa.com/privacy) with the review request. See §8–9 of the [Hevy API Developer Terms](https://developers.hevy.com/terms) and the [Cloudflare Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/).
 - Confirm the current scopes in the portal. The owner’s real HTTPS callback reached Sculpt with no logged exchange or history errors. Review the authorized replay’s dates and measurements and test disconnect with the owner or another consenting tester.
 - After submitting from the app’s signed-in portal, record the submission status here. Once Hevy approves and enables public OAuth, confirm a fresh account outside the test group can connect. Keep the competition submission status separate.
 
-### Privacy notice draft
+### Privacy notice
 
-**Complete before publishing.** Confirm the operator’s public name and contact, the lawful grounds and any applicable conditions for using circumference data, and the provider’s actual retention and transfer terms. Confirm the consent flow meets those grounds before submitting the request.
-
-**Who runs Sculpt.** Sculpt is an independent companion operated by **[confirmed operator]**. You can contact **[confirmed public support email]** about your data, including requests for access, correction or deletion.
-
-**Usage statistics.** If enabled on the service, Sculpt counts replay opens and successful Hevy connections by default to understand how often the service is used. Cloudflare hosts the two totals and processes IP addresses to deliver requests. The totals contain no individual usage records or workout details. Choose **Usage statistics → Turn off** to stop counting in this browser. A first-party cookie remembers that choice for up to 400 days. Sculpt also honors Global Privacy Control. **[Confirm the lawful basis for any personal data processed and publish the contact for objections before activation.]**
-
-**What Sculpt reads.** The demo uses fictional data. When you connect Hevy, Sculpt reads your workouts and body measurements to show your personal training timeline. It uses exercise information to map movements to muscle groups when that information is available. Hevy also returns your username and profile picture during sign-in. Sculpt does not use those fields. **[Confirm lawful grounds and the applicable consent or withdrawal process.]**
-
-**How the replay is hosted.** Cloudflare hosts Sculpt. An opaque browser cookie connects you to a short-lived server session that holds your Hevy OAuth tokens. Sculpt processes workouts and measurements in memory for each replay and sends the result to the browser that connected. Disconnect or about two hours of inactivity clears the active session. Cloudflare’s SQLite storage supports [point-in-time recovery](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#pitr-point-in-time-recovery-api) for up to 30 days, which can retain earlier session records. **[Confirm provider terms and any applicable transfer safeguards.]**
-
-**How to end access.** Choose **Disconnect** in Sculpt to delete the current Sculpt session and stop its access from that browser. The session also clears after about two hours of inactivity. You can revoke Sculpt’s authorization in Hevy under **Apps and AI plugins**. Contact the support address for help with access, withdrawal and deletion requests. **[Confirm any applicable rights and complaint contact.]**
+The [public notice](https://sculpt.denizaa.com/privacy) is maintained in [the site source](../study/privacy.html).

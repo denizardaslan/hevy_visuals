@@ -159,6 +159,7 @@ if (session?.mode) {
   }
   select('#consent-key').hidden = session.mode !== 'key'
   select('#consent-oauth').hidden = session.mode !== 'oauth'
+  select('#consent-privacy').hidden = session.mode !== 'oauth'
 }
 select('#consent').onclose = () => {
   if (select('#consent').returnValue === 'continue') location.assign('/connect')

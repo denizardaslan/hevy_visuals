@@ -486,15 +486,45 @@ main > * {
   color: #8cc0ff;
   font-size: 13px;
 }
+.site-info {
+  display: flex;
+  justify-content: center;
+}
+.site-info a,
 #usage-settings {
   min-height: 32px;
-  height: auto;
+  line-height: 32px;
+  height: 32px;
   padding: 0 8px;
   background: transparent;
   color: #bac3d3;
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.privacy-notice {
+  width: min(100%, 680px);
+  margin: auto;
+  padding: 32px 20px 56px;
+  line-height: 1.6;
+}
+.privacy-notice :is(h1, p) {
+  text-align: left;
+  margin: 12px 0;
+}
+.privacy-notice h2 {
+  margin: 24px 0 8px;
+  font-size: 20px;
+}
+.privacy-notice a {
+  color: #8cc0ff;
+  overflow-wrap: anywhere;
+}
+.privacy-notice strong {
+  display: inline;
+  font: inherit;
+  font-weight: 650;
+  letter-spacing: inherit;
 }
 :is(#consent, #usage) {
   width: min(92vw, 420px);
