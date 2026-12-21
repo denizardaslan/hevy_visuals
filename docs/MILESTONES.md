@@ -47,6 +47,12 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [x] M2.4 Implement date, exercise caption, light pulses, measurement transitions and pacing for dense histories.
 - [x] M2.5 Add play/pause, timeline markers, scrubbing, speed, replay, final outline and hold-to-compare. Test seeking in both directions.
 - [ ] M2.6 Assemble the three responsive states. Test reduced motion, keyboard access and portrait layouts. Publish a labeled demo when authorized.
+- [x] M2.6a Verify the opening scene and one-tap demo on simulated phone and desktop. Verify the separate short recording file on a simulated phone. Physical phone capture remains open.
+- [x] M2.6b Load the personal recording from an opt-in loopback homepage. Verify the ten-second heatmap, measurement sequence and four-stat finish at narrow and desktop widths. Safari capture remains open.
+- [x] M2.6c Render the 30-second synthetic Reddit cut and verify the 60 fps video, the separate captions and the final totals.
+- [x] M2.6d Restore three individually timed workout medals and the animated four-medal finish in the standalone synthetic recording player. Verify narrow and desktop playback.
+- [x] M2.6e Autoplay the 22-second cut on the public page with a highlighted Hevy connection in the header. Verify phone and desktop openings, consent pause, replay, backward seeking and reduced motion (D60).
+- [x] M2.6f Give both upper arms the same fictional change while keeping one left-arm callout. Verify synchronized playback, backward seeks, and reduced motion (D61).
 - [ ] M2.7 Prepare OAuth registration, stable callback plan, privacy draft and integration review checklist.
 - [x] M2.8 Prototype sparse stat medallions rising behind the front-facing figure for a verified personal record or longest workout to date. Keep the silhouette, date and timeline clear, pause the background on measurement beats and provide a static reduced-motion treatment. Check for repeats and unsupported claims.
 - [x] M2.9 Show overlapping workout medallions on both sides throughout wide playback. Include session duration, training totals and lift records from the elapsed history. Fade progressively in the upper third and disappear at the top. Keep them behind the sculpture, clear the featured close-up and comparison, and provide static reduced motion. Verify no future data, no repeated records, repeatable seeks, legibility at 320 px and desktop playback.
@@ -67,7 +73,10 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 
 **Started early, December 18** — A local, loopback-only personal replay is built and tested against a synthetic fake of Hevy ([M3 notes](M3.md), D40). The live OAuth flow reaches Hevy sign-in. A separate workout-only check used the owner’s connected Hevy account. The owner reported seeing personal data after connecting. Measurement availability and exact date checks remain open.
 
-- [ ] M3.1 Register the OAuth app and configure the HTTPS callback and server secrets. Confirm actual scopes and response fields with an authorized test account. *Local loopback flow built. An app exists with a `localhost:3000` redirect. The HTTPS callback, hosting and the authorized account check remain open.*
+- [ ] M3.1 Register the OAuth app and configure the HTTPS callback and server secrets. Confirm actual scopes and response fields with an authorized test account. *The public Render test is live and the owner’s real-account sign-in reached the hosted callback. Exact scope and field checks remain open.*
+- [x] M3.1a Prepare a password-protected, single-instance HTTPS test mode. Verify the canonical callback, secure cookies, private history and disconnect against synthetic Hevy responses. See [hosted test setup](M3.md#hosted-https-test).
+- [x] M3.1b Deploy the private test over HTTPS and verify the password gate, assets, callback URL and secure cookies on the live host.
+- [x] M3.1c Open the HTTPS test URL. Verify play starts in a fresh phone and desktop browser and personal history requires a Hevy session.
 - [ ] M3.2 Normalize paginated workouts and measurements into the demo player format. Check dates and values against Hevy without storing private examples. *The normalizer and timeline processed real workouts in memory through the Hevy connector. Verify dates and two circumference readings after browser consent.*
 - [x] M3.3 Handle no history, workouts only, weight only, a single reading and incomplete regional coverage. Keep demo and personal data separate. *Verified with synthetic data in unit and browser tests. Weight is not yet shown as text (EXPERIENCE.md).*
 - [x] M3.3a Verify workout-only heat, a jump to an active week and reversible sample sizes on simulated narrow and desktop screens (D41–D42).
@@ -81,13 +90,13 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [x] M3.3i Align rising medals with the closer closing pairs and check both playback modes.
 - [x] M3.3j Replace Volume with Active weeks and verify distinct calendar weeks and label fit (D48).
 - [ ] M3.4 Test permission denial, expired sessions, API failure, retry, disconnect and deletion. Inspect logs, caches and session isolation. *All covered locally against the fake, including log scanning and a second-browser check. Real-account behaviour, Hevy-side revocation and hosted caches remain.*
-- [ ] M3.5 Publish privacy and contact information. Verify asset rights, independent branding and hosting configuration. Request integration review as soon as the complete flow is ready and authorized.
+- [ ] M3.5 Publish privacy and contact information. Verify asset rights, independent branding and hosting configuration. Request integration review as soon as the complete flow is ready and authorized. *[Review answers and the notice draft](COMPETITION.md#sculpt-integration-review) are ready for completion. The public notice and review request are still open.*
 
 **Done when** a private tester can connect, verify a known change and disconnect safely. Record review status separately from competition submission.
 
 ## M4 · Beta and polish · Jan 4–8
 
-- [ ] M4.1 Test with consenting users within the ten-account limit. Include a sparse account and a detailed history. Confirm capacity for judges.
+- [ ] M4.1 Test with consenting users under Hevy’s pre-approval test allowance. Include a sparse account and a detailed history.
 - [ ] M4.2 Observe first-time viewers without coaching. Check comprehension, timing, camera comfort and whether they discover comparison.
 - [ ] M4.3 Test iOS Safari, Android Chrome and desktop. Record device, load time, playback smoothness, memory issues and 3D fallback behavior.
 - [ ] M4.4 Fix the most disruptive issues. Repeat the M1 motion study and M2 seeking tests. Follow up on review and document outstanding conditions.
@@ -96,7 +105,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 
 ## M5 · Launch and submit · Jan 9–15
 
-- [ ] M5.1 Confirm approval before opening public OAuth access. Verify the production link and judge flow from a fresh browser. Escalate pending review to the organizers early.
+- [ ] M5.1 Confirm Hevy approval and public OAuth activation. Let every eligible Hevy user connect without a Sculpt invite list or account cap. From a fresh browser, verify the production URL, consent, private replay and disconnect with an eligible account outside the pre-approval test group. This also verifies the judge flow. Escalate pending review to the organizers early.
 - [ ] M5.2 Finalize name, pitch, test instructions and three sample screenshots. Prepare optional trailer and check repo access requirements.
 - [ ] M5.3 Complete the [competition checklist](COMPETITION.md). Recheck deadlines, permissions, privacy disclosures and the entry form.
 - [ ] M5.4 Freeze and identify the tested build. Have the entrant approve and submit the finished entry. Record confirmation privately.

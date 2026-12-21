@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { request } from 'node:http'
+import { fileURLToPath } from 'node:url'
 import { startFakeHevy, startSculpt } from './fake-hevy.mjs'
 
 let fake, app, origin, port, logs
@@ -11,7 +12,9 @@ before(async () => {
   logs = []
   for (const method of ['log', 'error', 'warn'])
     console[method] = (...args) => logs.push(args.join(' '))
-  ;({ app, origin, port } = await startSculpt())
+  ;({ app, origin, port } = await startSculpt({
+    recording: fileURLToPath(new URL('./recording-fixture.json', import.meta.url)),
+  }))
 })
 after(() => {
   app.close()
@@ -44,6 +47,8 @@ test('the page reports oauth and refuses history before connecting', async () =>
   const get = browser()
   assert.deepEqual(await (await get('/api/session')).json(), { mode: 'oauth', connected: false })
   assert.equal((await get('/api/history')).status, 401)
+  assert.equal((await get('/api/history?recording=1')).status, 401)
+  assert.equal((await get('/api/recording-home')).status, 404)
 })
 
 test('connect sends only the public parameters to Hevy and sets a safe cookie', async () => {
@@ -105,6 +110,22 @@ test('a connected browser receives only player fields, isolated per session', as
   assert.equal((await browser()('/api/history')).status, 401)
 })
 
+test('recording uses a separate dataset and keeps the personal history intact', async () => {
+  const get = browser()
+  await connect(get)
+  assert.equal((await (await get('/api/session')).json()).recording, true)
+  const main = await (await get('/api/history')).json()
+  const response = await get('/api/history?recording=1')
+  assert.equal(response.status, 200)
+  assert.equal(response.headers.get('cache-control'), 'no-store')
+  const { rows } = await response.json()
+  assert.deepEqual(rows.filter((row) => row.readings).map((row) => row.readings), [
+    { leftArm: 31, waist: 87 }, { leftArm: 34, waist: 82 },
+  ])
+  assert.deepEqual(rows.filter((row) => row.lift), main.rows.filter((row) => row.lift))
+  assert.deepEqual(await (await get('/api/history')).json(), main)
+})
+
 test('an expired access token is refreshed once and the history still loads', async () => {
   const get = browser()
   await connect(get)
@@ -160,6 +181,7 @@ test('disconnect requires the page origin and clears the session', async () => {
   assert.match(res.headers.get('set-cookie'), /Max-Age=0/)
   assert.equal(app.sessions.size, sessions - 1)
   assert.equal((await get('/api/history')).status, 401)
+  assert.equal((await get('/api/history?recording=1')).status, 401)
 })
 
 function raw(path, host) {

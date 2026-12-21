@@ -2,10 +2,13 @@
 // Synthetic records only. Set CAPTURES to a folder to keep screenshots.
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 import { startFakeHevy, startSculpt, longerAccount } from './fake-hevy.mjs'
 
 const fake = await startFakeHevy(longerAccount())
-const { app, origin } = await startSculpt()
+const { app, origin } = await startSculpt({
+  recording: fileURLToPath(new URL('./recording-fixture.json', import.meta.url)),
+})
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'],
@@ -51,15 +54,18 @@ try {
   ]) {
     const page = await open(viewport)
     await page.waitForSelector('#play:enabled')
-    assert.equal(await text(page, '#source'), 'Demo · Synthetic data')
-    assert.equal(await text(page, '#account'), 'Connect Hevy')
+    assert.ok(await page.locator('#source').isHidden())
+    assert.equal(await text(page, '#account'), 'Connect with Hevy')
+    assert.equal(await page.locator('header #account.connect').count(), 1)
+    assert.equal(await page.getAttribute('#play', 'aria-label'), 'Pause')
     const fits = () =>
       page.evaluate(() => {
         const header = document.querySelector('header').getBoundingClientRect()
         const button = document.querySelector('#account').getBoundingClientRect()
         return button.right <= header.right + 0.5 && button.left >= header.left
       })
-    assert.equal(await fits(), true, 'header fits')
+    assert.equal(await fits(), true, 'opening buttons fit')
+    assert.ok(await page.isHidden('#recording'))
     await capture(page, viewport, 'demo')
 
     await page.click('#account')
@@ -71,6 +77,7 @@ try {
     await connect(page)
     await page.waitForSelector('#play:enabled')
     assert.equal(await text(page, '#source'), 'Your Hevy data · Private')
+    assert.ok(await page.locator('#source').isVisible())
     assert.equal(await text(page, '#account'), 'Disconnect')
     assert.equal(await page.locator('#notice').isHidden(), true, 'loading note cleared')
     assert.equal(await fits(), true, 'header fits when connected')
@@ -121,14 +128,14 @@ try {
     // The demo is still available and labelled while connected.
     await page.goto(origin + '/?demo')
     await page.waitForSelector('#play:enabled')
-    assert.equal(await text(page, '#source'), 'Demo · Synthetic data')
+    assert.ok(await page.locator('#source').isHidden())
     assert.equal(await text(page, '#account'), 'Show mine')
     await page.goto(origin + '/')
     await page.waitForSelector('#play:enabled')
     await Promise.all([page.waitForNavigation(), page.click('#account')])
     await page.waitForSelector('#play:enabled')
-    assert.equal(await text(page, '#account'), 'Connect Hevy')
-    assert.equal(await text(page, '#source'), 'Demo · Synthetic data')
+    assert.equal(await text(page, '#account'), 'Connect with Hevy')
+    assert.ok(await page.locator('#source').isHidden())
     assert.deepEqual(page.errors, [])
     await page.context().close()
   }
@@ -170,6 +177,32 @@ try {
   assert.equal(await still.locator('#totals').evaluate(el => el.getAnimations({ subtree: true }).length), 0)
   assert.deepEqual(still.errors, [])
 
+  await still.click('#recording')
+  await still.waitForSelector('#play:enabled')
+  assert.equal(await text(still, '#source'), 'Real workouts · Fictional follow-up')
+  const [download] = await Promise.all([still.waitForEvent('download'), still.click('#download-recording')])
+  const transfer = await open(phone, '/?recording-file', { reducedMotion: 'reduce' })
+  assert.equal((await transfer.request.get(origin + '/api/history?recording=1')).status(), 401)
+  const [chooser] = await Promise.all([
+    transfer.waitForEvent('filechooser'),
+    transfer.getByRole('button', { name: 'Choose recording file' }).click(),
+  ])
+  await chooser.setFiles(await download.path())
+  await transfer.waitForSelector('#play:enabled')
+  assert.equal(await text(transfer, '#source'), 'Real workouts · Fictional follow-up')
+  assert.ok(await transfer.isHidden('#account'))
+  const recordingEnd = +(await transfer.locator('input').getAttribute('max'))
+  assert.ok(recordingEnd <= 28)
+  await seek(transfer, recordingEnd - 8.5)
+  assert.equal(await text(transfer, '#initial'), 'Baseline 31 cm')
+  assert.equal(await text(transfer, '#final'), 'Fictional 34 cm')
+  await capture(transfer, phone, 'recording')
+  await seek(transfer, recordingEnd)
+  assert.ok(await transfer.isVisible('#totals'))
+  await seek(transfer, 10)
+  assert.ok(await transfer.isHidden('#totals'))
+  assert.deepEqual(transfer.errors, [])
+
   // The offline file has no server: demo only, no account button.
   const { pathToFileURL } = await import('node:url')
   const file = pathToFileURL(new URL('../Sculpt.html', import.meta.url).pathname).href
@@ -177,7 +210,9 @@ try {
   offline.setDefaultTimeout(60000)
   await offline.goto(file)
   await offline.waitForSelector('#play:enabled')
-  assert.equal(await text(offline, '#source'), 'Demo · Synthetic data')
+  await offline.getByRole('button', { name: 'Try demo' }).click()
+  await offline.waitForSelector('#play:enabled')
+  assert.ok(await offline.locator('#source').isHidden())
   assert.equal(await offline.locator('#account').isHidden(), true)
   await seek(offline, 150)
   assert.ok(await offline.isVisible('#totals'))

@@ -21,7 +21,7 @@ try {
         'window.view = { angle, time: state.time }; turntable.rotation.y = angle')
       await route.fulfill({ response, body })
     })
-    await page.goto(origin + '/?demo')
+    await page.goto(origin + '/?demo&full')
     await page.waitForSelector('canvas.turnable')
     page.setDefaultTimeout(90000)
     const view = () => page.evaluate(() => window.view)

@@ -1,6 +1,8 @@
+import { loadRecording, parseRecording, recordingTimeline, saveRecording } from './recording-file.js'
 import { Rotation } from './rotation.js'
 import { personalReplay } from './personal.js'
 import { demo, timeline, frame } from './story.js'
+import { shortDemo } from './short-demo.js'
 import { createBackdrop, createTotals } from './backdrop.js'
 import { regions } from './regions.js'
 import { createScene } from './scene.js'
@@ -8,16 +10,22 @@ import { createScene } from './scene.js'
 const select = (s) => document.querySelector(s)
 
 // Choose one source before anything is drawn. Personal rows come only from
-// the local server (server/index.mjs) and are never mixed with the demo.
+// the local server (server/index.mjs). The public demo uses its own fixture.
 const params = new URLSearchParams(location.search)
+const offline = location.protocol === 'file:'
 const outcome = params.get('connect')
 if (outcome) history.replaceState(null, '', location.pathname)
+const syntheticRecording = document.documentElement.dataset.recording === 'demo' || params.has('short-demo')
+const offlineRecording = document.documentElement.dataset.recording === 'file'
+const fromFile = !syntheticRecording && (offlineRecording || params.has('recording-file'))
 let session = null
-try {
-  const res = await fetch('/api/session', { cache: 'no-store' })
-  if (res.ok) session = await res.json()
-} catch {
-  // The offline file and the static test server have no account support.
+if (!syntheticRecording && !fromFile && !offline) {
+  try {
+    const res = await fetch('/api/session', { cache: 'no-store' })
+    if (res.ok) session = await res.json()
+  } catch {
+    // Static previews have no account support.
+  }
 }
 const messages = {
   loading: ['Loading your history…', 'Reading workouts and measurements from Hevy.'],
@@ -35,31 +43,54 @@ const messages = {
   ],
   expired: ['Your session ended', 'Connect again to continue.'],
   declined: ['Hevy access was declined', 'Nothing was read from your account.'],
+  recording: ['Recording preview unavailable', 'Check the local recording setup and make sure there is a workout after the baseline.'],
   failed: ['Couldn’t connect to Hevy', 'Nothing was read from your account.'],
 }
 let source
-let tl = demo,
+const sample = offline || params.has('full') ? demo : shortDemo
+let tl = syntheticRecording ? shortDemo : sample,
   personal = false,
-  message = outcome in messages && outcome !== 'loading' ? outcome : null
+  message = !syntheticRecording && outcome in messages && outcome !== 'loading' ? outcome : null
 const want = session?.connected && !params.has('demo')
-if (message) tl = timeline([])
+const recordingHome = session?.recordingHome && !params.has('demo')
+const recording = fromFile || recordingHome || (want && session.recording && params.has('recording'))
+if (fromFile) {
+  const main = select('main')
+  main.classList.add('recording-import')
+  source = await loadRecording(select('#title'))
+  main.classList.remove('recording-import')
+  tl = source.replay
+  personal = true
+  message = null
+} else if (recordingHome) {
+  try {
+    const res = await fetch('/api/recording-home', { cache: 'no-store' })
+    if (!res.ok) throw Error('Recording unavailable')
+    source = parseRecording(await res.text())
+    tl = source.replay
+    personal = true
+  } catch {
+    tl = timeline([])
+    message = 'recording'
+  }
+} else if (message) tl = timeline([])
 else if (want) {
   tl = timeline([])
   showMessage('loading')
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const res = await fetch('/api/history?tz=' + encodeURIComponent(zone), {
+    const res = await fetch('/api/history?' + new URLSearchParams({ tz: zone, ...(recording && { recording: '1' }) }), {
       cache: 'no-store',
     })
     const body = await res.json().catch(() => ({}))
     if (res.status === 401) {
       session.connected = false
       message = 'expired'
-    } else if (!res.ok) message = body.status === 'permission' ? 'permission' : 'error'
+    } else if (!res.ok) message = body.status === 'permission' ? 'permission' : body.status === 'recording' ? 'recording' : 'error'
     else if (!body.rows?.length) message = 'empty'
     else {
       source = personalReplay(body.rows)
-      tl = timeline(source.rows, { short: !params.has('full') })
+      tl = recording ? recordingTimeline(source.rows) : timeline(source.rows, { short: !params.has('full') })
       personal = true
       message = null
     }
@@ -81,21 +112,23 @@ function showMessage(kind) {
   notice.hidden = false
   notice.querySelector('span').textContent = text
   const retry = notice.querySelector('#retry')
-  retry.hidden = kind === 'loading' || kind === 'empty'
+  retry.hidden = ['loading', 'empty', 'recording'].includes(kind)
   retry.textContent = kind === 'error' ? 'Try again' : 'Connect again'
   retry.onclick = () =>
     kind === 'error' ? location.reload() : select('#consent').showModal()
   notice.querySelector('#watch').hidden = kind === 'loading'
 }
 
-// Header: always say which data is showing.
+// The header shows the source for personal and mixed-data replays.
 const label = select('#source'),
   account = select('#account')
 if (source?.matched) {
   label.title = 'Some muscles were matched by exercise name.'
   label.setAttribute('aria-description', label.title)
 }
-const [kind, detail] = personal
+const [kind, detail] = recording && personal
+  ? ['Real workouts', 'Fictional follow-up']
+  : personal
   ? ['Your Hevy data', 'Private']
   : message && want
     ? ['Your Hevy data', '']
@@ -103,23 +136,20 @@ const [kind, detail] = personal
 label.children[0].textContent = kind
 label.children[2].textContent = detail
 label.children[1].textContent = detail ? ' · ' : ''
+label.hidden = !personal && !(message && want)
 if (session?.mode) {
   account.hidden = false
+  account.classList.toggle('connect', !session.connected)
   account.textContent = session.connected
     ? params.has('demo')
       ? 'Show mine'
       : 'Disconnect'
-    : 'Connect'
-  if (!session.connected) {
-    // Narrow phones show "Connect"; the label and dialog keep "Hevy".
-    const wide = document.createElement('span')
-    wide.className = 'wide'
-    wide.textContent = ' Hevy'
-    account.append(wide)
-    account.setAttribute('aria-label', 'Connect Hevy')
-  }
+    : 'Connect with Hevy'
   account.onclick = async () => {
-    if (!session.connected) return select('#consent').showModal()
+    if (!session.connected) {
+      if (running) toggle()
+      return select('#consent').showModal()
+    }
     if (params.has('demo')) return location.assign('/')
     account.disabled = true
     await fetch('/api/disconnect', { method: 'POST' }).catch(() => {})
@@ -149,6 +179,25 @@ const reading = select('#reading'),
     tl,
   ),
   speed = select('#speed')
+const recordingIntro = recordingHome || offlineRecording || syntheticRecording
+let intro = (recordingIntro || (offline && !personal)) && !message && !params.has('demo')
+const startLabel = select('#start-label')
+if (recordingIntro) startLabel.textContent = 'Play recording'
+const introNote = select('#intro-note')
+const recordingLink = select('#recording')
+recordingLink.hidden = !personal || !session?.recording
+if (recording && personal && !fromFile && !recordingHome) {
+  const download = select('#download-recording')
+  download.hidden = false
+  download.onclick = () => saveRecording(source)
+  recordingLink.href = '/'
+  recordingLink.textContent = 'Exit recording preview'
+}
+function showIntro() {
+  select('main').classList.toggle('intro', intro)
+  startLabel.hidden = introNote.hidden = !intro
+}
+showIntro()
 const totals = createTotals(select('#totals'), tl)
 const rates = [1, 0.75, 0.5, 1.5]
 let rate = 0
@@ -237,7 +286,9 @@ function draw(delta = 0) {
   if (!turnable) drop()
   state.angle = rotation.angle(state.angle, remaining, delta, motion.matches)
   const { comparison, focus, progress } = state
-  const title = message
+  const title = intro
+    ? 'Watch your training take shape.'
+    : message
     ? messages[message][0]
     : done
       ? before ? 'First readings' : 'Training summary'
@@ -254,8 +305,8 @@ function draw(delta = 0) {
   if (comparison) {
     const { first, last } = comparison
     const change = difference(first.value, last.value)
-    setText(initial, 'Before ' + first.value + ' cm')
-    setText(final, 'After ' + last.value + ' cm')
+    setText(initial, (recording ? 'Baseline ' : 'Before ') + first.value + ' cm')
+    setText(final, (recording ? 'Fictional ' : 'After ') + last.value + ' cm')
     setText(deltaLabel, change)
     initial.classList.toggle('lit', progress < 0.5)
     final.classList.toggle('lit', progress >= 0.5)
@@ -271,7 +322,7 @@ function draw(delta = 0) {
   track.hidden = done && comparisons.length > 0
   compare.hidden = !done || !comparisons.length
   compare.setAttribute('aria-pressed', before)
-  const action = done ? 'Replay' : running ? 'Pause' : 'Play'
+  const action = intro ? startLabel.textContent : done ? 'Replay' : running ? 'Pause' : 'Play'
   play.setAttribute('aria-label', action)
   select('#play path').setAttribute(
     'd',
@@ -293,6 +344,10 @@ function tick(now) {
   if (running) request = requestAnimationFrame(tick)
 }
 function toggle() {
+  if (intro) {
+    intro = false
+    showIntro()
+  }
   cancelAnimationFrame(request)
   if (time >= end) {
     time = 0
@@ -359,7 +414,8 @@ try {
   play.disabled = slider.disabled = Boolean(message)
   // Redraw after the scene swaps the review palette (#blue).
   addEventListener('hashchange', () => draw())
-  draw()
+  if (!intro && !personal && !message && !offline && !recordingIntro && !motion.matches && !document.hidden) toggle()
+  else draw()
 } catch (error) {
   select('#error').hidden = false
   console.error(error)

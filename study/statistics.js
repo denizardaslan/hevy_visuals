@@ -84,19 +84,23 @@ export function visibleStats(flights, time, reduced = false) {
   // Each side holds a fixed value until the next card on that side.
   const cards = reduced ? active.slice(-2) : active
   return cards.map((f) => {
-    const t = (time - f.at) / f.life
-    const gleam = reduced ? 0 : Math.pow(Math.max(0, Math.cos(t * 12 - 4.4)), 6)
-    const y = reduced ? 0.43 : 1.04 - 1.11 * t
-    const alpha = reduced ? 1 : ease(t / 0.14) * ease(y / 0.44)
+    const elapsed = time - f.at
+    const t = elapsed / f.life
+    // Short flights can traverse just part of the regular medal path.
+    const motion = f.rise ? elapsed / f.rise.seconds : t
+    const gleam = reduced ? 0 : Math.pow(Math.max(0, Math.cos(motion * 12 - 4.4)), 6)
+    const y = reduced ? 0.43 : (f.rise?.start ?? 1.04) - 1.11 * motion
+    const fade = f.rise ? ease((1 - t) / 0.25) : ease(y / 0.44)
+    const alpha = reduced ? 1 : ease(t / 0.14) * fade
     const depth = f.record ? 1 : [0.8, 0.91, 0.76, 0.87][f.id % 4]
-    const phase = t * 2 * Math.PI + f.id * 2.4
+    const phase = motion * 2 * Math.PI + f.id * 2.4
     const scale = reduced
       ? 1
       : depth *
-        (0.84 + 0.16 * ease(t / 0.22)) *
-        (1 - 0.17 * ease((t - 0.55) / 0.4))
+        (0.84 + 0.16 * ease(motion / 0.22)) *
+        (1 - 0.17 * ease((motion - 0.55) / 0.4))
     const drift = reduced ? 0 : Math.sin(phase)
-    const cell = reduced ? 0 : Math.floor((time - f.at) * 20 + f.id * 13) % 64
+    const cell = reduced ? 0 : Math.floor(elapsed * 20 + f.id * 13) % 64
     return { ...f, gleam, y, alpha, scale, drift, cell }
   })
 }

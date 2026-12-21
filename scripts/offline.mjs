@@ -2,6 +2,8 @@
 import './prepare.mjs'
 import { build } from 'esbuild'
 import { readFileSync, writeFileSync } from 'node:fs'
+const recording = process.argv.includes('--short-demo') ? 'demo'
+  : process.argv.includes('--recording') ? 'file' : null
 const read = (path) => readFileSync('study/' + path, 'utf8')
 const bundle = await build({
   entryPoints: ['study/player.js'],
@@ -28,7 +30,8 @@ const bundle = await build({
     ),
   },
 })
-const html = read('index.html')
+const template = read('index.html')
+const html = (recording ? template.replace('<html lang="en">', `<html lang="en" data-recording="${recording}">`) : template)
   .replace(
     /<link rel="stylesheet"[^>]+>/,
     () =>
@@ -54,4 +57,6 @@ if (
   html.includes('src="player.js"')
 )
   throw Error('Check the offline template')
-writeFileSync('Sculpt.html', html)
+const output = recording === 'demo' ? 'Sculpt-Short-Demo.html'
+  : recording === 'file' ? 'Sculpt-Recording.html' : 'Sculpt.html'
+writeFileSync(output, html)

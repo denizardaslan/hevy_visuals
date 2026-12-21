@@ -2,13 +2,13 @@
 
 *Watch your training take shape.*
 
-An independent, mobile-first web companion for Hevy. Press play to see the sculpture turn nine times through two years of sample training. Resting areas stay silver-gray. Trained muscles glow red from inside, with fibre lines along each muscle. More sets or heavier loads on the same lift make the glow brighter. The map blends from one completed calendar week to the next. Recorded circumferences drive the shape.
+An independent, mobile-first web companion for Hevy. The public page starts a 22-second fictional replay as soon as the sculpture loads. Resting areas stay silver-gray. Trained muscles glow red from inside, with fibre lines along each muscle. More sets or heavier loads on the same lift make the glow brighter. The map blends from one completed calendar week to the next. Recorded circumferences drive the shape.
 
-**Milestone 2 replay preview · December 18, 2026.** The first 132 seconds cover two years of fictional training. The date advances while 73 medallions with Rive artwork rise behind the figure. Pausing shows the exact date. The sculpture stops facing forward, then compares the first and latest measurements of the right upper arm, chest and left thigh. Hold the comparison button at the end to compare all 14 measured regions in the demo, including both sides. The 2½-minute preview needs WebGL 2 and works offline without an account.
+The opening spends ten seconds on training, then shows two six-second comparisons for the left upper arm and waist. Select **Connect with Hevy** in the header to load a personal replay. Add `?full` to view the original two-year, 2½-minute demo with three featured comparisons and 14 measured regions. The standalone offline build starts with the full replay ready to play. WebGL 2 is required.
 
 ## Run the study
 
-With Node 22 and npm on your path, run `npm ci` and `npm start`. Open the address it prints and press Play. This is [localhost:4173](http://localhost:4173/) when no Hevy credentials are configured. Startup uses the included [posed mesh](docs/ASSETS.md) and copies Three.js into the served `study/` directory. The server only listens on loopback. Python 3 is needed only for the mesh scripts.
+With Node 22 and npm on your path, run `npm ci` and `npm start`. Open the address it prints. This is [localhost:4173](http://localhost:4173/) when no Hevy credentials are configured. Startup uses the included [posed mesh](docs/ASSETS.md) and copies Three.js into the served `study/` directory. The local server only listens on loopback. Python 3 is needed only for the mesh scripts.
 
 Drag left or right on the sculpture to turn it while the calendar plays. Hold still to inspect a muscle as the heat changes. Flick to spin faster, then let the automatic turn take over. Pause for precise positioning. The figure returns to the front for comparisons and totals. Seeking resets your viewing angle.
 
@@ -28,6 +28,8 @@ The local server can play your own Hevy history in the same player. It holds you
 2. Run `npm start` and open the printed address, [localhost:3000](http://localhost:3000/) for OAuth.
 3. Choose **Connect Hevy**, read the notice and continue. When you return, the header reads *Your Hevy data · Private* and the replay uses your workouts and circumferences. Workouts light the figure. Only recorded circumferences change its shape.
 4. **Disconnect** clears the session. Add `?demo` to the address to watch the sample while connected. To revoke Sculpt's access entirely, remove it in Hevy's settings.
+
+For an HTTPS test deployment, follow the [hosted test setup](docs/M3.md#hosted-https-test).
 
 ### Workout-only playback
 
@@ -50,3 +52,17 @@ Personal training plays for up to 50 seconds, followed by six seconds per compar
 Prove one moment on a phone. Show a curl lighting the upper arm, then a later measurement changing its shape. A viewer should understand the difference without a tutorial. Use synthetic data and test the silhouette at actual phone size before investing in the rest of the app.
 
 Internal submission target **January 15, 2027**. The official deadline is January 17 at 10:59 Istanbul time.
+
+## Record the short synthetic demo
+
+Run `npm run offline -- --short-demo` and open `Sculpt-Short-Demo.html` in your browser. Select **Play recording** to see ten seconds of workout heat and three separate workout medals, followed by the arm and waist comparisons. The four animated summary medals begin at 22 seconds and stay on screen. The file opens offline with its fictional dataset ready to play. The running app also supports `/?short-demo`.
+
+## Record a personal demo
+
+If the local owner has configured a `recording.json` file in `.local-tools/`, connect Hevy as usual and select **Recording preview**. The preview covers the 12 weeks ending on the latest logged workout and preserves gaps within that window. It compares the supplied starting circumferences with explicitly fictional values shown at the last logged workout date. Only sites with a starting circumference are included. The baseline keeps its original date, and the visible workout calendar starts at the first workout in the selected window. The recording starts with 10 seconds of workout heat, then shows six seconds per featured comparison and holds the final totals. With two comparisons, the totals appear at 22 seconds. The public demo and personal replay keep their own data.
+
+For Safari on a different computer from the project workspace, build `Sculpt-Recording.html` with `npm run offline -- --recording`. Save that HTML and the recording JSON to the Mac, open the HTML in Safari, click **Choose recording file** and select the JSON. Once the sculpture loads, resize Safari and start capture before selecting **Play recording**. This works from the local file without a server. The HTML is generic and the private JSON is read only in the browser.
+
+With the saved JSON at `.local-tools/Sculpt-recording.json`, run `npm run recording` on the computer running Safari. Open `http://127.0.0.1:4180/`, resize the window, then start screen recording and select **Play recording**. This mode reads only the saved clip and listens on loopback.
+
+To transfer to another device, choose **Save recording file** in the connected recording preview. Move the JSON privately to that device. Put the generic `Sculpt.html` built by `npm run offline` in a folder by itself on a computer on the same trusted Wi-Fi. Run `python3 -m http.server 4178` from that folder. On the phone, open `http://<computer-local-ip>:4178/Sculpt.html?recording-file`, select the JSON and play. The browser reads it locally. Share the screen recording with the **Fictional follow-up** label visible. Keep the JSON private and remove the transferred copy when finished.

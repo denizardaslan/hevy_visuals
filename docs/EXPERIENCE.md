@@ -13,12 +13,11 @@ On a phone the timeline sits within thumb reach above the safe area. On desktop,
 | First visit | Playback | Comparison |
 | --- | --- | --- |
 | Sculpt | March 2025 | January 2024 – December 2025 |
-| Resting figure | Rotating figure with a training heatmap | Latest figure with faint initial outline |
-| Watch your training take shape. | Rising workout medallions | Hold to see before |
-| Connect with Hevy · Try demo | Timeline with measurement markers | 248 workouts · 2 years |
-| Independent Hevy companion · Privacy | Replay · Play/Pause · Speed | Replay |
+| Demo starts when the sculpture loads | Rotating figure with a training heatmap | Latest figure with faint initial outline |
+| Connect with Hevy in the header | Rising workout medallions | Hold to see before |
+| Timeline and pause control | Timeline with measurement markers | Training summary |
 
-All figures above are sample copy. Keep the demo visibly labeled throughout. On connection, explain read access before redirecting to Hevy. On return, fade the text into playback controls while keeping the sculpture in place.
+The opening uses the 22-second fictional demo (D60). Visitors who prefer reduced motion start paused. Keep personal and mixed-data source labels visible. On connection, pause the demo and explain read access before redirecting to Hevy. The full two-year sample is available through `?full`. The timings below describe the full replay.
 
 ## Current replay · Turn and comparison
 

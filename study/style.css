@@ -134,7 +134,7 @@ button {
     #3b4350 var(--progress)
   );
 }
-input {
+#track input {
   position: absolute;
   z-index: 1;
   width: calc(100% + 14px);
@@ -146,14 +146,14 @@ input {
   height: 44px;
   cursor: pointer;
 }
-input::-webkit-slider-thumb {
+#track input::-webkit-slider-thumb {
   appearance: none;
   background: white;
   border-radius: 50%;
   height: 14px;
   width: 14px;
 }
-input::-moz-range-thumb {
+#track input::-moz-range-thumb {
   background: white;
   border: 0;
   border-radius: 50%;
@@ -418,7 +418,7 @@ canvas {
   }
 }
 
-/* Account and data source (M3). The header always names the data shown. */
+/* Account and personal data labels. */
 #account-area {
   display: flex;
   align-items: center;
@@ -456,6 +456,15 @@ main > * {
   flex: none;
   background: #1a2230;
   border: 1px solid #34404f;
+}
+#account.connect {
+  min-height: 44px;
+  background: #4699ff;
+  border-color: #4699ff;
+  color: #060d18;
+}
+#account.connect:hover {
+  background: #79b6ff;
 }
 #title.message {
   height: auto;
@@ -524,9 +533,6 @@ main > * {
     padding: 0 8px;
     font-size: 12px;
   }
-  #account .wide {
-    display: none;
-  }
   header strong {
     font-size: 18px;
   }
@@ -594,4 +600,76 @@ main > * {
   .total .coin { width: min(15cqh, 44px); margin-bottom: 0; }
   .total b { font-size: 16px; }
   .total span { font-size: 11px; }
+}
+
+/* Offline and recording previews wait for an explicit start. */
+.intro #title {
+  height: auto;
+  padding: 0;
+}
+.intro h1 {
+  font-size: clamp(27px, 5vw, 40px);
+  text-wrap: balance;
+  line-height: 1.06;
+}
+#intro-note {
+  margin: 9px 0 18px;
+  color: #bac3d3;
+  font-size: 12px;
+}
+.intro .controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intro #track,
+.intro #speed {
+  display: none;
+}
+.intro #play {
+  width: auto;
+  min-height: 44px;
+  padding: 0 15px;
+}
+.intro #play {
+  display: inline-flex;
+  gap: 6px;
+  color: #060d18;
+}
+.intro #play svg {
+  width: 18px;
+}
+#recording:not([hidden]) {
+  display: inline-block;
+  margin-top: 8px;
+  color: #bac3d3;
+  font-size: 12px;
+}
+.recording-actions:has(> :not([hidden])) {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+#download-recording {
+  background: transparent;
+  color: #bac3d3;
+  height: auto;
+  padding: 6px 0;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.recording-import .controls {
+  display: none;
+}
+#choose-recording {
+  align-self: center;
+  padding: 0 20px;
+  background: #4699ff;
+  color: #060d18;
+}
+#recording-help {
+  color: #bac3d3;
+  font-size: 14px;
 }

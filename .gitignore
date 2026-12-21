@@ -6,6 +6,9 @@
 node_modules/
 study/vendor/
 /Sculpt.html
+/Sculpt-Recording.html
+/Sculpt-Short-Demo.html
+/Sculpt-Mac-Recording*.zip
 __pycache__/
 /Sculpt-study.mp4
 /Sculpt-regions.png

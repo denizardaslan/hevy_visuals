@@ -26,9 +26,58 @@ Demonstrate clear presentation, accurate data use and thoughtful design. The str
 
 ## Review and submission
 
-1. Create an OAuth application in the [Developer Portal](https://developers.hevy.com/). Test privately with up to ten accounts before approval. Track available slots and confirm judge access. Keep the synthetic demo public and personal access limited until approved.
-2. Request integration review early. Verify status and any conditions separately from the contest entry. If review is delayed, contact the organizers via the Discord linked on the [Labs page](https://www.hevyapp.com/labs/). Judges must be able to connect their own accounts.
+1. Create an OAuth application in the [Developer Portal](https://developers.hevy.com/). Use Hevy’s ten-account allowance for pre-approval testing. The synthetic demo can be shared independently of personal account access.
+2. Request integration review early and confirm approval and public activation separately from the contest entry. At launch, every eligible Hevy user can connect through OAuth without a Sculpt invite list or account cap. Verify access on the production site with an account outside the pre-approval test group. If review is delayed, contact the organizers via the Discord linked on the [Labs page](https://www.hevyapp.com/labs/).
 3. Prepare entrant and team details, project name, pitch, audience, stack, existing/new status, category, API read rationale, portal app name and **public client ID only**. Include the live URL, concise testing instructions, privacy URL and three screenshots. Suggested shots show a workout, a measurement and comparison.
 4. Keep a clean repository link ready. The landing page mentions a repo, while the form reviewed during planning did not show a dedicated field. Confirm the latest requirements before sharing source. Never include private credentials, user histories or secrets.
 5. Follow the [portal intake](https://developers.hevy.com/labs) and the [official form linked from the rules](https://form.typeform.com/to/CEbSAyiA). Confirm the final build, save its revision and submission receipt. Judges assess features available at submission. Keep the link operational through judging.
 6. Optional promotion includes a captioned 10–15 second vertical demo, a Discord preview and community posts where permitted. Use sample footage. See the [promotion guide](https://www.hevyapp.com/labs/promotion-guide/). No posting or submission has been authorized by this plan.
+
+## Sculpt integration review
+
+Request public OAuth approval for the existing **Sculpt** app in the signed-in [Hevy Developer Portal](https://developers.hevy.com/apps). Hevy's approval lifts the pre-approval account allowance. The Hevy Labs competition entry has its own [submission form](https://form.typeform.com/to/CEbSAyiA).
+
+| Application detail | Value |
+| --- | --- |
+| App name | Sculpt |
+| Website | [Live Sculpt test](https://sculpt-https-test.onrender.com/) |
+| OAuth redirect URI | `https://sculpt-https-test.onrender.com/api/auth/callback/hevy` |
+| Access | Read-only OAuth for each user's own account |
+| Hosting | Render, Frankfurt. The current live build is `03e6238`. |
+| Privacy notice and support | Pending publication and confirmation of the public contact address |
+
+**Description to paste**
+
+> Sculpt is an independent web companion that turns a user’s Hevy history into a private 3D replay. Logged workouts light up the muscle groups trained. Recorded circumferences drive the figure’s shape, with before-and-after comparisons where a site has repeat readings. Visitors can try the 22-second fictional demo before connecting their account.
+
+**Why the app needs Hevy data**
+
+- Workout history supplies dates, exercises, sets, loads and session duration for the timeline, weekly heatmap and summary.
+- Body measurements supply dated circumferences for the before-and-after comparisons. A missing measurement leaves the corresponding shape unchanged.
+- Exercise templates supply muscle-group metadata when available. The app can still build the replay when Hevy denies template access. Confirm the app’s selected scopes in the portal before listing them in the form.
+
+**Reviewer instructions**
+
+> Open Sculpt and watch the public demo. Choose **Connect with Hevy**, review the access notice and authorize with your own account. On return, play or scrub your private history. A workout-only history still shows training activity. If your account has repeat circumferences, the player shows the available comparisons at the end. Choose **Disconnect** to clear the Sculpt session. To revoke the integration in Hevy, open **Apps and AI plugins** in Hevy settings.
+
+**Data handling to paste**
+
+> Sculpt uses a session cookie to tie a private replay to the authorizing browser. The Node service holds OAuth tokens and normalized history in memory. Disconnect, two hours of inactivity or a server restart clears the application session. The browser receives normalized replay fields. The service does not use the username or profile picture returned during OAuth. Sculpt uses no persistent workout database, sharing feed or third-party analytics. Application logs record fixed OAuth outcomes and error statuses. Hosting infrastructure and the applicable retention terms are covered in the privacy notice.
+
+### Before sending the request
+
+- Publish a privacy page with the confirmed operator and support contact, purposes, lawful bases and any applicable condition for measurement data, hosting and transfer details, retention, and access, deletion and withdrawal instructions. Confirm the Render data-processing terms for this service and the actual request-log behavior before describing either. See §8–9 of the [Hevy API Developer Terms](https://developers.hevy.com/terms) and the [Render Data Processing Addendum](https://render.com/dpa).
+- Confirm the current scopes in the portal. The owner’s real HTTPS callback reached Sculpt with no logged exchange or history errors. Review the authorized replay’s dates and measurements and test disconnect with the owner or another consenting tester.
+- After submitting from the app’s signed-in portal, record the submission status here. Once Hevy approves and enables public OAuth, confirm a fresh account outside the test group can connect. Keep the competition submission status separate.
+
+### Privacy notice draft
+
+**Complete before publishing.** Confirm the operator’s public name and contact, the lawful grounds and any applicable conditions for using circumference data, and the provider’s actual retention and transfer terms. Confirm the consent flow meets those grounds before submitting the request.
+
+**Who runs Sculpt.** Sculpt is an independent companion operated by **[confirmed operator]**. You can contact **[confirmed public support email]** about your data, including requests for access, correction or deletion.
+
+**What Sculpt reads.** The demo uses fictional data. When you connect Hevy, Sculpt reads your workouts and body measurements to show your personal training timeline. It uses exercise information to map movements to muscle groups when that information is available. Hevy also returns your username and profile picture during sign-in. Sculpt does not use those fields. **[Confirm lawful grounds and the applicable consent or withdrawal process.]**
+
+**How the replay is hosted.** Render hosts the service in Frankfurt, Germany. Sculpt holds your OAuth tokens and derived replay in server memory and serves the replay to the browser that connected. An opaque session cookie keeps the connection working. Sculpt does not write the tokens or replay to a workout database. **[Confirm provider logging, retention, recipients and any applicable transfer safeguards.]**
+
+**How to end access.** Choose **Disconnect** in Sculpt to delete the current Sculpt session and stop its access from that browser. The session also clears after two hours of inactivity or when the server restarts. You can revoke Sculpt’s authorization in Hevy under **Apps and AI plugins**. Contact the support address for help with access, withdrawal and deletion requests. **[Confirm any applicable rights and complaint contact.]**

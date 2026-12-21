@@ -148,18 +148,17 @@ export async function freePort() {
 }
 
 // Start Sculpt against the fake. Import after the fake sets the endpoints.
-export async function startSculpt() {
+export async function startSculpt({ recording } = {}) {
   const port = await freePort()
   const origin = 'http://localhost:' + port
   const { readConfig, createApp } = await import('../server/index.mjs')
-  const app = createApp(
-    readConfig({
-      SCULPT_IGNORE_DOTENV: '1',
-      HEVY_CLIENT_ID: credentials.clientId,
-      HEVY_CLIENT_SECRET: credentials.clientSecret,
-      HEVY_REDIRECT_URI: origin + '/api/auth/callback/hevy',
-    }),
-  )
+  const config = readConfig({
+    SCULPT_IGNORE_DOTENV: '1',
+    HEVY_CLIENT_ID: credentials.clientId,
+    HEVY_CLIENT_SECRET: credentials.clientSecret,
+    HEVY_REDIRECT_URI: origin + '/api/auth/callback/hevy',
+  })
+  const app = createApp({ ...config, recording })
   app.listen(port, '127.0.0.1')
   await once(app, 'listening')
   return { app, origin, port }

@@ -21,7 +21,7 @@
       ><span id="account-area"
         ><span id="source"
           ><span></span><span class="sep"></span><span></span></span
-        ><button id="account" hidden>Connect Hevy</button></span
+        ><button id="account" hidden>Connect with Hevy</button></span
       >
     </header>
     <section>
@@ -50,16 +50,18 @@
           ><span id="final"></span><b></b>
         </p>
       </div>
+      <p id="intro-note" hidden>Independent Hevy companion</p>
       <div class="controls">
         <button id="play" aria-label="Play" disabled>
-          <svg viewBox="0 0 24 24"><path /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg>
+          <span id="start-label" hidden>Try demo</span>
         </button>
         <div id="track">
           <input
             type="range"
             aria-label="Replay time"
             min="0"
-            max="150"
+            max="0"
             step="0.01"
             value="0"
             disabled
@@ -69,6 +71,10 @@
           Hold to compare
         </button>
         <button id="speed" aria-label="Playback speed, 1×">1×</button>
+      </div>
+      <div class="recording-actions">
+        <a id="recording" href="/?recording" hidden>Recording preview</a>
+        <button id="download-recording" hidden>Save recording file</button>
       </div>
     </footer>
   </main>
@@ -85,7 +91,7 @@
         measurements with the personal API key in its settings.
       </p>
       <p>
-        Your data stays in this computer’s memory and is only shown in this
+        Your data stays in Sculpt’s server memory and is only shown in this
         browser. It is deleted when you disconnect, after two idle hours or
         when the server stops. Workouts light the figure. Only recorded
         circumferences change its shape.

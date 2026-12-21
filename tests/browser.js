@@ -28,7 +28,8 @@ try {
       page.on('console', (msg) => {
         if (msg.type() === 'error') errors.push(msg.text())
       })
-      await page.goto(url)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(url + '/?demo&full')
       const play = page.locator('#play'),
         compare = page.locator('#compare')
       const slider = page.locator('input')
@@ -44,6 +45,9 @@ try {
           })
       }
       await page.waitForSelector('#play:enabled')
+      assert.equal(await play.getAttribute('aria-label'), 'Play')
+      await page.waitForSelector('#track:visible')
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
       assert.equal(
         await page.evaluate(
           () =>

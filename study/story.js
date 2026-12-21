@@ -25,12 +25,12 @@ export const compareSeconds = 6
 
 // Calendar time drives both the turn and the training window. Only actual
 // readings anchor a curve, independently for every site and side.
-export function plan(rows, duration, { short = false } = {}) {
-  const start = dayOf(rows[0]?.date) || 0
+export function plan(rows, duration, { short = false, maxCalendar = short ? 48 : Infinity, startDate } = {}) {
+  const start = dayOf(startDate ?? rows[0]?.date) || 0
   const finish = dayOf(rows.at(-1)?.date) || start
   // The short trial compresses the calendar, preserving the two-second final hold.
   const fullCalendar = Math.max(12, Math.ceil(((finish - start) / 7) * 1.25))
-  const calendarEnd = duration ?? (short ? Math.min(48, fullCalendar) : fullCalendar)
+  const calendarEnd = duration ?? Math.min(maxCalendar, fullCalendar)
   const turnEnd = duration ?? calendarEnd + 2
   const series = {},
     workouts = [],
@@ -54,6 +54,7 @@ export function plan(rows, duration, { short = false } = {}) {
       if (samples.at(-1)?.day === day) samples.pop()
       samples.push({ day, value })
     }
+    if (day < start) continue
     events.push({
       ...row,
       day: row.date,
@@ -163,10 +164,15 @@ export function frame(time, reduced = false, timeline = replay) {
     : ease((elapsed - 2.2) / 1.35)
   const priorShape = { ...shape }
   if (focus) {
-    priorShape[focus] = 0
-    // Return this region to its initial size during the camera glide.
+    // Return the measured regions to their initial sizes during the glide.
     const reset = reduced ? 1 : ease(elapsed / 0.95)
-    shape[focus] *= 1 - reset * (1 - progress)
+    const scale = 1 - reset * (1 - progress)
+    priorShape[focus] = 0
+    shape[focus] *= scale
+    if (comparison.paired) {
+      priorShape[comparison.paired] = 0
+      shape[comparison.paired] *= scale
+    }
   }
   const cue = focus
     ? reduced
