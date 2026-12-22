@@ -96,21 +96,8 @@ npm run test:cloudflare
 
 The browser tests need Chromium, installed with `npx playwright install chromium`. All tests use synthetic data.
 
-## Documentation
-
-| Document | What it covers |
-| --- | --- |
-| [Experience](docs/EXPERIENCE.md) | The storyboard and interaction design |
-| [Body animation](docs/ANIMATION.md) | How light and shape work, and why |
-| [Technical plan](docs/TECHNICAL.md) | Rendering, data handling, sign-in and hosting |
-| [Usage](docs/USAGE.md) | Playback details, rebuilding assets and recording demos |
-| [Hosting and verification](docs/M3.md) | Deployment, limits and test records |
-| [Decisions](docs/DECISIONS.md) | What was decided and why |
-| [Milestones](docs/MILESTONES.md) | Progress and open work |
-| [Hevy Labs entry](docs/ENTRY.md) | Competition answers and screenshots |
-
 ## Credits
 
-The muscle map is adapted from [Muscle Atlas by BeastX889](https://github.com/BeastX889/muscle-atlas-3d), [Z-Anatomy](https://www.z-anatomy.com/) and BodyParts3D, © The Database Center for Life Science. The adapted map is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [asset sources and rights](docs/ASSETS.md) for everything else.
+The muscle map is adapted from [Muscle Atlas by BeastX889](https://github.com/BeastX889/muscle-atlas-3d), [Z-Anatomy](https://www.z-anatomy.com/) and BodyParts3D, © The Database Center for Life Science. The adapted map is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See the [credits page](https://sculpt.denizaa.com/credits) for details.
 
 Built by [Deniz Arda Aslan](https://github.com/denizardaslan) for Hevy Labs. Sculpt is an independent project and is not affiliated with or endorsed by Hevy.

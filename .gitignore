@@ -22,3 +22,6 @@ __pycache__/
 /.cloudflare/
 /dist/
 .dev.vars*
+
+# Internal notes stay on this machine. README images are tracked.
+/docs/*.md
