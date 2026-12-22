@@ -147,3 +147,5 @@ Initial planning session, December 17, 2026. Accepted decisions describe product
 **D68 · Accepted for launch, December 22, 2026.** Add a Credits page to the footer so visitors can see the CC BY-SA muscle map attribution and get the adapted map. Add a link preview rendered from the fictional demo, plus icons. Send `no-transform` on the pages so Cloudflare does not add its analytics script, which conflicts with the privacy notice.
 
 **D69 · Accepted, December 22, 2026.** After the owner’s iPhone 14 Pro review, shorten the personal header label to *Your Hevy data* so it stays on one line. Lock the player page on screens at least 480 px tall so diagonal drags turn the figure instead of scrolling. Pinch zoom still works, and very short screens can still scroll.
+
+**D70 · Accepted, December 22, 2026.** At the owner’s request, present Sculpt in the Reddit post and competition entry as the story of someone’s training, not as a heat map. This changes the wording only. The owner reviewed a closing sentence naming the most and least trained muscles and declined it, so the replay still ends with the four totals.

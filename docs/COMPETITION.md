@@ -2,7 +2,7 @@
 
 Planning snapshot from December 17, 2026. Recheck the [official rules](https://www.hevyapp.com/labs/rules/), [award criteria](https://www.hevyapp.com/labs/) and [developer terms](https://developers.hevy.com/terms) before release.
 
-**Category — Data Visualization.** One-line pitch for the submission form *Replay your Hevy workouts on a 3D figure that lights up as you train and changes shape when you log new measurements.*
+**Category — Data Visualization.** One-line pitch for the submission form *Your training log knows a story your mirror can't tell. Sculpt plays it back.* Lead with the story, not the heat map (D70).
 
 Demonstrate clear presentation, accurate data use and thoughtful design. The strongest demonstration is a workout pulse followed by a later measured change and an immediate before/after comparison.
 
@@ -25,6 +25,8 @@ Demonstrate clear presentation, accurate data use and thoughtful design. The str
 - The [Help Centre](https://help.hevyapp.com/hc/en-us/articles/34462134138775-How-to-Record-Body-Measurements-and-Progress-Photos) lists weight and waist for free accounts. Detailed circumferences require Pro to record. Plan for judges with sparse data.
 
 ## Review and submission
+
+The prepared answers and screenshots are in [the entry sheet](ENTRY.md). While Labs is open, the entry form is separate from the integration review. Hevy's portal says to allow 5–7 days for review and lists developers@hevyapp.com as the contact.
 
 1. Create an OAuth application in the [Developer Portal](https://developers.hevy.com/). Use Hevy’s ten-account allowance for pre-approval testing. The synthetic demo can be shared independently of personal account access.
 2. Request integration review early and confirm approval and public activation separately from the contest entry. At launch, every eligible Hevy user can connect through OAuth without a Sculpt invite list or account cap. Verify access on the production site with an account outside the pre-approval test group. If review is delayed, contact the organizers via the Discord linked on the [Labs page](https://www.hevyapp.com/labs/).

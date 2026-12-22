@@ -1,72 +1,116 @@
+<div align="center">
+
 # Sculpt
 
-*Watch your training take shape.*
+**Your training log knows a story your mirror can't tell. Sculpt plays it back.**
 
-[Open Sculpt](https://sculpt.denizaa.com/)
+[**Open Sculpt**](https://sculpt.denizaa.com/) · [Watch the video](docs/media/sculpt-demo.mp4) · [Privacy](https://sculpt.denizaa.com/privacy) · [Credits](https://sculpt.denizaa.com/credits)
 
-An independent, mobile-first web companion for Hevy. The public page starts a 22-second fictional replay as soon as the sculpture loads. Resting areas stay silver-gray. Trained muscles glow red from inside, with fibre lines along each muscle. More sets or heavier loads on the same lift make the glow brighter. The map blends from one completed calendar week to the next. Recorded circumferences drive the shape.
+<a href="https://sculpt.denizaa.com/"><img src="docs/media/sculpt-demo.gif" width="360" alt="A 3D figure turns while trained muscles glow red, then its arm and waist change to match new measurements, and medals show the training totals"></a>
 
-The opening spends ten seconds on training, then shows two six-second comparisons for the left upper arm and waist. Select **Connect with Hevy** in the header to load a personal replay. Add `?full` to view the original two-year, 2½-minute demo with three featured comparisons and 14 measured regions. The standalone offline build starts with the full replay ready to play. WebGL 2 is required.
+</div>
 
-## Run the study
+Sculpt turns a [Hevy](https://www.hevyapp.com/) workout history into a 3D replay. Muscles light up as you train and go dark when you stop. The figure changes shape only when you log new measurements. At the end you see what changed, and the hours, sets and weeks it took.
 
-With Node 22 and npm on your path, run `npm ci` and `npm start`. Open the address it prints. This is [localhost:4173](http://localhost:4173/) when no Hevy credentials are configured. Startup uses the included [posed mesh](docs/ASSETS.md) and copies Three.js into the served `study/` directory. The local server only listens on loopback. Python 3 is needed only for the mesh scripts.
+It runs in the browser on phones and computers. The demo starts by itself, with no account needed.
 
-Drag left or right on the sculpture to turn it while the calendar plays. Hold still to inspect a muscle as the heat changes. Flick to spin faster, then let the automatic turn take over. Pause for precise positioning. The figure returns to the front for comparisons and totals. Seeking resets your viewing angle.
+> Everything shown on this page is fictional demo data.
 
-Drag the timeline or use its arrow keys to inspect an event. The speed button cycles through 1×, 0.75×, 0.5× and 1.5×. Reduced motion allows direct dragging, disables automatic turning and coasting, keeps the camera and medallions still and switches directly between observed sizes. At the end, hold to compare or focus the comparison button and use Enter to toggle. After the last comparison, four Rive medals rise beside the sculpture, two on each side. They count up to total workouts, working sets, gym time and active weeks. The coins continue to shimmer while the labels stay still. Each Monday–Sunday week with at least one workout counts once. Without comparisons they appear as training ends. Gym time adds the recorded session minutes and rounds the total to the nearest hour. A plus indicates missing durations and a dash means no time was available. Replay resets the readings and camera.
+## What you see
 
-After changing the base mesh, run `python3 scripts/figure.py` and then `python3 scripts/morphs.py` to rebake the circumference targets. Run `npm run offline` to build the self-contained `Sculpt.html`. Run `npm test` for timeline, camera, geometry, normalization and account-flow checks. For browser checks, install Chromium with `npx playwright install chromium` and run `npm run test:browser`. It covers demo playback and the account flow against a local fake of Hevy. Alternatively set `CHROMIUM_PATH` to an installed Chromium executable. See the [replay findings](docs/M2.md) for test coverage and open questions.
+| Training | Change | Totals |
+| :---: | :---: | :---: |
+| <img src="docs/entry/1-training-phone.png" width="240" alt="Shoulders, core and thighs glowing red beside medals for sets, average time and workouts"> | <img src="docs/entry/2-measurement-phone.png" width="240" alt="A gold line measuring the chest, with the before and after sizes below"> | <img src="docs/entry/3-summary-phone.png" width="240" alt="The finished figure with medals for workouts, sets, gym time and active weeks"> |
+| Each week lights the muscles you trained. More sets or heavier loads glow brighter. | Your first and latest measurements, compared on the body. | Workouts, sets, gym time and active weeks. |
 
-The [muscle surface](docs/ASSETS.md#weekly-training-surface--december-18-2026) was adapted from [Muscle Atlas by BeastX889](https://github.com/BeastX889/muscle-atlas-3d), [Z-Anatomy](https://www.z-anatomy.com/) and BodyParts3D © The Database Center for Life Science. The adapted map is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Drag the figure to turn it, or drag the timeline to any date. At the end, hold **Hold to compare** to see your first readings again.
 
-## See your own data
+## Honest by design
 
-The local server can play your own Hevy history in the same player. It holds your data and tokens in memory only. Nothing is written to disk, and nothing leaves your computer except requests to Hevy. See [the M3 notes](docs/M3.md).
+- **Workouts change the light. Only measurements change the shape.** Sculpt never guesses muscle gain from your lifts.
+- **Read-only.** Sculpt asks Hevy for read access to workouts, exercises and body measurements.
+- **Your history isn't stored on the server.** It is prepared in memory and sent to your browser. The open tab keeps a copy for up to 15 minutes, and **Disconnect** clears it. See the [privacy notice](https://sculpt.denizaa.com/privacy).
 
-1. Copy `.env.example` to `.env` and choose one option:
-   - **OAuth app** — Create an app at [developers.hevy.com/apps](https://developers.hevy.com/apps) with read access to workouts, exercises and body measurements. Register `http://localhost:3000/api/auth/callback/hevy` as its redirect URI. Fill in `HEVY_CLIENT_ID`, `HEVY_CLIENT_SECRET` and `HEVY_REDIRECT_URI`.
-   - **Personal API key** — With Hevy Pro, set `HEVY_API_KEY`. Anyone who can reach this local server can then read your account, so use this option only on your own machine.
-2. Run `npm start` and open the printed address, [localhost:3000](http://localhost:3000/) for OAuth.
-3. Choose **Connect Hevy**, read the notice and continue. When you return, the header reads *Your Hevy data* and the replay uses your workouts and circumferences. Workouts light the figure. Only recorded circumferences change its shape.
-4. Reloading within 15 minutes reuses the copy in the open tab. **Disconnect** clears the session and that copy. Add `?demo` to the address to watch the sample while connected. To revoke Sculpt's access entirely, remove it in Hevy's settings.
+The body is an illustration of your measurements, not an exact scan.
 
-For the Cloudflare deployment and its local OAuth test, see the [Cloudflare setup](docs/M3.md#cloudflare-workers-free). For the Render fallback, see the [hosted Node test setup](docs/M3.md#hosted-https-test).
+## Use it with your own history
 
-For the replay and connection counters, see [usage statistics](docs/M3.md#usage-statistics).
+1. Open [sculpt.denizaa.com](https://sculpt.denizaa.com/) and choose **Connect with Hevy**.
+2. Allow read access in Hevy.
+3. Watch your replay. Workouts alone are enough. Two or more readings of the same body part add a comparison.
 
-### Workout-only playback
+While Hevy reviews the app, only a small number of test accounts can connect. The demo is open to everyone.
 
-Personal training plays for up to 50 seconds, followed by six seconds per comparison from recorded circumferences. Add `?full` for the original pace. Heat appears automatically. When muscle metadata is missing, Sculpt checks exact standard exercise names and notes matches in the source label’s tooltip. Unknown exercises remain unlit. A silver figure can also mean a rest week or that the first week has not closed yet.
+## How it works
 
-## Start here
+```mermaid
+flowchart LR
+  H[Hevy API] -->|read-only OAuth| W[Cloudflare Worker]
+  W -->|prepared history| B[Browser]
+  B --> L[Workouts: muscle light]
+  B --> S[Measurements: body shape]
+```
 
-| Document | Use it to |
+| Part | Built with |
 | --- | --- |
-| [Experience](docs/EXPERIENCE.md) | Walk through the three states and the first animation test |
-| [Decisions](docs/DECISIONS.md) | Check what we agreed, why, and what remains open |
-| [Milestones](docs/MILESTONES.md) | Pick a task and see how to verify it |
-| [Body animation](docs/ANIMATION.md) | See why the heat and shape changes look the way they do, and what was considered |
-| [Technical plan](docs/TECHNICAL.md) | Plan the 3D scene, data handling, OAuth and hosting |
-| [Competition](docs/COMPETITION.md) | Check review, submission and launch requirements |
-| [Agent instructions](AGENTS.md) | Resume work consistently in future sessions |
+| 3D player | JavaScript, Three.js and custom shaders (`study/`) |
+| Medals | Original artwork animated in Rive |
+| Live backend | Cloudflare Workers and Durable Objects (`worker/`) |
+| Local backend | Node.js (`server/`) |
+| Tests | Node's test runner, Playwright and Miniflare (`tests/`) |
 
-## First milestone
+## Run it locally
 
-Prove one moment on a phone. Show a curl lighting the upper arm, then a later measurement changing its shape. A viewer should understand the difference without a tutorial. Use synthetic data and test the silhouette at actual phone size before investing in the rest of the app.
+You need Node.js 22 or newer, and a browser with WebGL 2.
 
-Internal submission target **January 15, 2027**. The official deadline is January 17 at 10:59 Istanbul time.
+```bash
+npm ci
+```
 
-## Record the short synthetic demo
+```bash
+npm start
+```
 
-Run `npm run offline -- --short-demo` and open `Sculpt-Short-Demo.html` in your browser. Select **Play recording** to see ten seconds of workout heat and three separate workout medals, followed by the arm and waist comparisons. The four animated summary medals begin at 22 seconds and stay on screen. The file opens offline with its fictional dataset ready to play. The running app also supports `/?short-demo`.
+Open the address it prints. The demo works without any setup.
 
-## Record a personal demo
+To load your own history, copy `.env.example` to `.env` and fill in one option:
 
-If the local owner has configured a `recording.json` file in `.local-tools/`, connect Hevy as usual and select **Recording preview**. The preview covers the 12 weeks ending on the latest logged workout and preserves gaps within that window. It compares the supplied starting circumferences with explicitly fictional values shown at the last logged workout date. Only sites with a starting circumference are included. The baseline keeps its original date, and the visible workout calendar starts at the first workout in the selected window. The recording starts with 10 seconds of workout heat, then shows six seconds per featured comparison and holds the final totals. With two comparisons, the totals appear at 22 seconds. The public demo and personal replay keep their own data.
+- **OAuth app:** create an app at [developers.hevy.com/apps](https://developers.hevy.com/apps) with read access to workouts, exercises and body measurements. Register `http://localhost:3000/api/auth/callback/hevy` as its redirect URI.
+- **Personal API key:** requires Hevy Pro. Anyone who can reach the local server can then read your account, so use it only on your own computer.
 
-For Safari on a different computer from the project workspace, build `Sculpt-Recording.html` with `npm run offline -- --recording`. Save that HTML and the recording JSON to the Mac, open the HTML in Safari, click **Choose recording file** and select the JSON. Once the sculpture loads, resize Safari and start capture before selecting **Play recording**. This works from the local file without a server. The HTML is generic and the private JSON is read only in the browser.
+Never commit `.env`.
 
-With the saved JSON at `.local-tools/Sculpt-recording.json`, run `npm run recording` on the computer running Safari. Open `http://127.0.0.1:4180/`, resize the window, then start screen recording and select **Play recording**. This mode reads only the saved clip and listens on loopback.
+### Test
 
-To transfer to another device, choose **Save recording file** in the connected recording preview. Move the JSON privately to that device. Put the generic `Sculpt.html` built by `npm run offline` in a folder by itself on a computer on the same trusted Wi-Fi. Run `python3 -m http.server 4178` from that folder. On the phone, open `http://<computer-local-ip>:4178/Sculpt.html?recording-file`, select the JSON and play. The browser reads it locally. Share the screen recording with the **Fictional follow-up** label visible. Keep the JSON private and remove the transferred copy when finished.
+```bash
+npm test
+```
+
+```bash
+npm run test:browser
+```
+
+```bash
+npm run test:cloudflare
+```
+
+The browser tests need Chromium, installed with `npx playwright install chromium`. All tests use synthetic data.
+
+## Documentation
+
+| Document | What it covers |
+| --- | --- |
+| [Experience](docs/EXPERIENCE.md) | The storyboard and interaction design |
+| [Body animation](docs/ANIMATION.md) | How light and shape work, and why |
+| [Technical plan](docs/TECHNICAL.md) | Rendering, data handling, sign-in and hosting |
+| [Usage](docs/USAGE.md) | Playback details, rebuilding assets and recording demos |
+| [Hosting and verification](docs/M3.md) | Deployment, limits and test records |
+| [Decisions](docs/DECISIONS.md) | What was decided and why |
+| [Milestones](docs/MILESTONES.md) | Progress and open work |
+| [Hevy Labs entry](docs/ENTRY.md) | Competition answers and screenshots |
+
+## Credits
+
+The muscle map is adapted from [Muscle Atlas by BeastX889](https://github.com/BeastX889/muscle-atlas-3d), [Z-Anatomy](https://www.z-anatomy.com/) and BodyParts3D, © The Database Center for Life Science. The adapted map is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [asset sources and rights](docs/ASSETS.md) for everything else.
+
+Built by [Deniz Arda Aslan](https://github.com/denizardaslan) for Hevy Labs. Sculpt is an independent project and is not affiliated with or endorsed by Hevy.
