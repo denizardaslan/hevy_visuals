@@ -109,7 +109,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 
 ## M5 · Launch and submit · Jan 9–15
 
-- [ ] M5.0 Deploy D67 and D68. Verify the live link preview, credits and the absence of the Cloudflare analytics script.
+- [x] M5.0 Deploy D67 and D68. Verify the live link preview, credits and the absence of the Cloudflare analytics script.
 - [ ] M5.1 Confirm Hevy approval and public OAuth activation. Let every eligible Hevy user connect without a Sculpt invite list or account cap. From a fresh browser, verify the production URL, consent, private replay and disconnect with an eligible account outside the pre-approval test group. This also verifies the judge flow. Escalate pending review to the organizers early.
 - [ ] M5.2 Finalize name, pitch, test instructions and three sample screenshots. Prepare optional trailer and check repo access requirements.
 - [ ] M5.3 Complete the [competition checklist](COMPETITION.md). Recheck deadlines, permissions, privacy disclosures and the entry form.
