@@ -145,7 +145,7 @@ if (source?.matched) {
 const [kind, detail] = recording && personal
   ? ['Real workouts', 'Fictional follow-up']
   : personal
-  ? ['Your Hevy data', 'Private']
+  ? ['Your Hevy data', '']
   : message && want
     ? ['Your Hevy data', '']
     : ['Demo', 'Synthetic data']

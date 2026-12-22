@@ -119,7 +119,7 @@ try {
     await page.goto(origin + '/?sample')
     await ready()
     assert.equal(+(await slider.getAttribute('max')), end)
-    assert.equal(await page.textContent('#source'), 'Your Hevy data · Private')
+    assert.equal(await page.textContent('#source'), 'Your Hevy data')
     assert.deepEqual(errors, [])
     await page.close()
     console.log('Workout-only playback passed', width)

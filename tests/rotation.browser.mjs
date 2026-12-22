@@ -87,6 +87,20 @@ try {
     assert.equal(front.angle, frame(front.time).angle)
     await seek(0)
     assert.equal((await view()).angle, frame(0).angle)
+    if (touch) {
+      // Model a phone whose toolbar leaves the page taller than the screen.
+      // A steep diagonal drag must turn the figure without moving the page.
+      await page.setViewportSize({ width: 393, height: 659 })
+      await page.addStyleTag({ content: 'main { height: calc(100dvh + 90px) !important }' })
+      await seek(20)
+      const before = await view()
+      const touchAt = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x == null ? [] : [{ x, y }] })
+      await touchAt('touchStart', 180, 420)
+      for (let i = 1; i <= 12; i++) await touchAt('touchMove', 180 + i * 5, 420 - i * 14)
+      await page.waitForFunction(a => window.view.angle > a + 0.3, before.angle, { timeout: 15000 })
+      assert.equal(await page.evaluate(() => scrollY), 0)
+      await touchAt('touchEnd')
+    }
     await page.close()
     console.log('Manual rotation passed', width)
   }

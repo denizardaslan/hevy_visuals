@@ -28,7 +28,7 @@ The local server can play your own Hevy history in the same player. It holds you
    - **OAuth app** — Create an app at [developers.hevy.com/apps](https://developers.hevy.com/apps) with read access to workouts, exercises and body measurements. Register `http://localhost:3000/api/auth/callback/hevy` as its redirect URI. Fill in `HEVY_CLIENT_ID`, `HEVY_CLIENT_SECRET` and `HEVY_REDIRECT_URI`.
    - **Personal API key** — With Hevy Pro, set `HEVY_API_KEY`. Anyone who can reach this local server can then read your account, so use this option only on your own machine.
 2. Run `npm start` and open the printed address, [localhost:3000](http://localhost:3000/) for OAuth.
-3. Choose **Connect Hevy**, read the notice and continue. When you return, the header reads *Your Hevy data · Private* and the replay uses your workouts and circumferences. Workouts light the figure. Only recorded circumferences change its shape.
+3. Choose **Connect Hevy**, read the notice and continue. When you return, the header reads *Your Hevy data* and the replay uses your workouts and circumferences. Workouts light the figure. Only recorded circumferences change its shape.
 4. Reloading within 15 minutes reuses the copy in the open tab. **Disconnect** clears the session and that copy. Add `?demo` to the address to watch the sample while connected. To revoke Sculpt's access entirely, remove it in Hevy's settings.
 
 For the Cloudflare deployment and its local OAuth test, see the [Cloudflare setup](docs/M3.md#cloudflare-workers-free). For the Render fallback, see the [hosted Node test setup](docs/M3.md#hosted-https-test).

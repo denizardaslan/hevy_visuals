@@ -9,6 +9,19 @@ body {
     16px system-ui,
     sans-serif;
 }
+/* The player fits the screen. Lock the page so a drag turns the figure
+   instead of scrolling. Very short screens can still scroll. */
+@media (min-height: 480px) {
+  :is(html, body):has(main) {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  canvas,
+  canvas.turnable {
+    touch-action: pinch-zoom;
+  }
+}
 main {
   height: 100vh;
   height: 100dvh;
@@ -66,7 +79,6 @@ canvas {
 }
 canvas.turnable {
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
   user-select: none;
 }
 canvas.dragging {
@@ -167,6 +179,11 @@ i {
   height: 7px;
   top: 50%;
   transform: translate(-50%, -50%) rotate(45deg);
+}
+@media (max-height: 479px) {
+  canvas.turnable {
+    touch-action: pan-y pinch-zoom;
+  }
 }
 @media (max-height: 520px) {
   main {
