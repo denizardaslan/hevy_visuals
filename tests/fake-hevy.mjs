@@ -83,6 +83,8 @@ export async function startFakeHevy(account = syntheticAccount()) {
     refreshes: new Map(),
     issued: 0,
     failWorkouts: 0,
+    limited: false,
+    requests: 0,
     forbidden: false,
     decline: false,
   }
@@ -116,6 +118,9 @@ export async function startFakeHevy(account = syntheticAccount()) {
       return res.writeHead(400).end('{}')
     }
     const token = (req.headers.authorization ?? '').replace('Bearer ', '')
+    fake.requests++
+    // Hevy sends an empty body and no Retry-After over its shared limit.
+    if (fake.limited) return res.writeHead(429).end()
     if (!fake.access.has(token)) return res.writeHead(401).end('{}')
     if (url.pathname === '/v1/workouts') {
       if (fake.forbidden) return res.writeHead(403).end('{}')

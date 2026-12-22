@@ -35,15 +35,17 @@ Demonstrate clear presentation, accurate data use and thoughtful design. The str
 
 ## Sculpt integration review
 
+**Status · December 22, 2026.** The owner reported submitting the review request. Approval is pending and the ten-account allowance applies. Check that the submitted website and redirect URI match the table below, since earlier versions of this page listed the Render test.
+
 Request public OAuth approval for the existing **Sculpt** app in the signed-in [Hevy Developer Portal](https://developers.hevy.com/apps). Hevy's approval lifts the pre-approval account allowance. The Hevy Labs competition entry has its own [submission form](https://form.typeform.com/to/CEbSAyiA).
 
 | Application detail | Value |
 | --- | --- |
 | App name | Sculpt |
-| Website | [Live Sculpt test](https://sculpt-https-test.onrender.com/) |
-| OAuth redirect URI | `https://sculpt-https-test.onrender.com/api/auth/callback/hevy` |
+| Website | [sculpt.denizaa.com](https://sculpt.denizaa.com/) |
+| OAuth redirect URI | `https://sculpt.denizaa.com/api/auth/callback/hevy` |
 | Access | Read-only OAuth for each user's own account |
-| Hosting | Render, Frankfurt. The current live build is `03e6238`. |
+| Hosting | Cloudflare Workers. The earlier Render test is not part of the entry. |
 | Privacy notice and support | [Sculpt privacy notice](https://sculpt.denizaa.com/privacy) with operator contact and browser controls |
 
 **Description to paste**
@@ -62,12 +64,13 @@ Request public OAuth approval for the existing **Sculpt** app in the signed-in [
 
 **Data handling to paste**
 
-> Sculpt uses a session cookie to tie a private replay to the authorizing browser. Cloudflare Workers holds short-lived OAuth session state and tokens server-side in SQLite-backed Durable Objects. Disconnect or about two hours of inactivity clears the active session. The replay is processed in memory during the request. The browser receives normalized replay fields. The service does not use the username or profile picture returned during OAuth. Sculpt uses no persistent workout database, sharing feed or third-party analytics. Worker invocation logs and traces are disabled. Hosting infrastructure and the applicable retention terms are covered in the privacy notice.
+> Sculpt uses a session cookie to tie a private replay to the authorizing browser. Cloudflare Workers holds short-lived OAuth session state and tokens server-side in SQLite-backed Durable Objects. Disconnect or about two hours of inactivity clears the active session. The replay is processed in memory during the request. The browser receives normalized replay fields and keeps them in the open tab for up to 15 minutes so reloads don’t repeat the API requests. The service does not use the username or profile picture returned during OAuth. Sculpt uses no persistent workout database, sharing feed or third-party analytics. Worker invocation logs and traces are disabled. Hosting infrastructure and the applicable retention terms are covered in the privacy notice.
 
 ### Before sending the request
 
 - Include the [Sculpt privacy notice](https://sculpt.denizaa.com/privacy) with the review request. See §8–9 of the [Hevy API Developer Terms](https://developers.hevy.com/terms) and the [Cloudflare Data Processing Addendum](https://www.cloudflare.com/cloudflare-customer-dpa/).
 - Confirm the current scopes in the portal. The owner’s real HTTPS callback reached Sculpt with no logged exchange or history errors. Review the authorized replay’s dates and measurements and test disconnect with the owner or another consenting tester.
+- Ask Hevy for a higher request allowance. All Sculpt visitors share the limit of 1,000 requests per 5 minutes for each server IP address. A history with 300 workouts takes about 37 requests, so roughly 27 first loads fit in one window. See [request limits](M3.md#request-limits).
 - After submitting from the app’s signed-in portal, record the submission status here. Once Hevy approves and enables public OAuth, confirm a fresh account outside the test group can connect. Keep the competition submission status separate.
 
 ### Privacy notice

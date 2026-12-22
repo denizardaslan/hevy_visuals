@@ -9,7 +9,7 @@ const callbackPath = '/api/auth/callback/hevy'
 const cookieName = '__Host-sculpt_session'
 const stateLife = 10 * 60 * 1000
 const idleLife = 2 * 60 * 60 * 1000
-const pagesPerCall = 10
+const pagesPerCall = 16
 const cookiePattern = /(?:^|;\s*)__Host-sculpt_session=([\da-f]{64})(?:;|$)/
 const apiHeaders = {
   'Cache-Control': 'no-store',
@@ -52,67 +52,81 @@ function randomId() {
 
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url)
-    if (url.origin !== env.SCULPT_ORIGIN) return text(421, 'Unknown origin')
-    if (url.pathname === '/api/usage') return usageRequest(request, env, ctx)
-    const mode = env.HEVY_CLIENT_ID && env.HEVY_CLIENT_SECRET ? 'oauth' : null
-    const id = cookiePattern.exec(request.headers.get('Cookie') ?? '')?.[1]
-    const sessions = ctx.exports.SculptSession
-    const session = id && sessions.getByName(id)
-
-    if (request.method === 'POST' && url.pathname === '/api/disconnect') {
-      if (request.headers.get('Origin') !== url.origin) return text(403, 'Bad origin')
-      await session?.disconnect()
-      return json(200, { connected: false }, sessionCookie(''))
+    try {
+      return await route(request, env, ctx)
+    } catch {
+      // Storage or quota failures. The public demo needs none of these routes.
+      const { pathname } = new URL(request.url)
+      return pathname === '/connect' || pathname === callbackPath
+        ? redirect('/?connect=failed')
+        : json(503, { error: 'unavailable', status: 'retry' })
     }
-    if (request.method !== 'GET') return text(405)
-    if (url.pathname === '/api/session') {
-      const enabled = usageEnabled(env)
-      if (enabled && usageAllowed(request) && request.headers.get('Sec-Fetch-Site') !== 'cross-site') {
-        ctx.waitUntil(recordUsage(ctx, 'replayOpens').catch(() => {}))
-      }
-      return json(200, {
-        mode, connected: Boolean(mode && await session?.connected()), usage: enabled,
-      })
-    }
-    if (url.pathname === '/connect' && mode) {
-      if (request.headers.get('Sec-Fetch-Site') === 'cross-site') return text(403, 'Bad origin')
-      await session?.disconnect()
-      const next = randomId()
-      const location = await sessions.getByName(next).start()
-      return redirect(location, sessionCookie(next))
-    }
-    if (url.pathname === callbackPath && mode) {
-      if (!session) return text(403, 'This sign-in link is invalid or expired.')
-      const codes = url.searchParams.getAll('code')
-      const code = !url.searchParams.has('error') && codes.length === 1 ? codes[0] : null
-      const result = await session.finish(url.searchParams.get('state'), code)
-      if (result === 'invalid') return text(403, 'This sign-in link is invalid or expired.')
-      if (result === 'connected' && usageEnabled(env) && usageAllowed(request)) {
-        ctx.waitUntil(recordUsage(ctx, 'hevyConnections').catch(() => {}))
-      }
-      return result === 'connected'
-        ? redirect('/')
-        : redirect('/?connect=' + result, sessionCookie(''))
-    }
-    if (url.pathname === '/api/history') {
-      if (!mode || !session) return json(401, { error: 'not_connected' })
-      if (url.searchParams.has('recording'))
-        return await session.connected() ? json(404, { status: 'recording' }) : json(401, { error: 'not_connected' })
-      return session.history(url.searchParams.get('tz') ?? 'UTC')
-    }
-    return text(404, 'Not found')
   },
 }
 
-// Each internal call uses at most 40 upstream attempts. The session object's
-// internal calls can therefore page through accounts larger than 50 requests.
+async function route(request, env, ctx) {
+  const url = new URL(request.url)
+  if (url.origin !== env.SCULPT_ORIGIN) return text(421, 'Unknown origin')
+  if (url.pathname === '/api/usage') return usageRequest(request, env, ctx)
+  const mode = env.HEVY_CLIENT_ID && env.HEVY_CLIENT_SECRET ? 'oauth' : null
+  const id = cookiePattern.exec(request.headers.get('Cookie') ?? '')?.[1]
+  const sessions = ctx.exports.SculptSession
+  const session = id && sessions.getByName(id)
+
+  if (request.method === 'POST' && url.pathname === '/api/disconnect') {
+    if (request.headers.get('Origin') !== url.origin) return text(403, 'Bad origin')
+    await session?.disconnect()
+    return json(200, { connected: false }, sessionCookie(''))
+  }
+  if (request.method !== 'GET') return text(405)
+  if (url.pathname === '/api/session') {
+    const enabled = usageEnabled(env)
+    if (enabled && usageAllowed(request) && request.headers.get('Sec-Fetch-Site') !== 'cross-site') {
+      ctx.waitUntil(recordUsage(ctx, 'replayOpens').catch(() => {}))
+    }
+    return json(200, {
+      mode, connected: false, ...(mode && await session?.status()), usage: enabled,
+    })
+  }
+  if (url.pathname === '/connect' && mode) {
+    if (request.headers.get('Sec-Fetch-Site') === 'cross-site') return text(403, 'Bad origin')
+    await session?.disconnect()
+    const next = randomId()
+    const location = await sessions.getByName(next).start()
+    return redirect(location, sessionCookie(next))
+  }
+  if (url.pathname === callbackPath && mode) {
+    if (!session) return redirect('/?connect=invalid')
+    const codes = url.searchParams.getAll('code')
+    const code = !url.searchParams.has('error') && codes.length === 1 ? codes[0] : null
+    const result = await session.finish(url.searchParams.get('state'), code)
+    if (result === 'invalid') return redirect('/?connect=invalid')
+    if (result === 'connected' && usageEnabled(env) && usageAllowed(request)) {
+      ctx.waitUntil(recordUsage(ctx, 'hevyConnections').catch(() => {}))
+    }
+    return result === 'connected'
+      ? redirect('/')
+      : redirect('/?connect=' + result, sessionCookie(''))
+  }
+  if (url.pathname === '/api/history') {
+    if (!mode || !session) return json(401, { error: 'not_connected' })
+    if (url.searchParams.has('recording'))
+      return await session.connected() ? json(404, { status: 'recording' }) : json(401, { error: 'not_connected' })
+    return session.history(url.searchParams.get('tz') ?? 'UTC')
+  }
+  return text(404, 'Not found')
+}
+
+// Workers Free allows 50 upstream requests per call and 32 chained calls per
+// request. Sixteen pages with three attempts stay within 50, and long histories
+// fit in few calls. Pages stay unparsed here to keep this call's CPU time low.
 export class HevyPages extends WorkerEntrypoint {
   async read(path, pageSize, first, last, token) {
     try {
       const reader = createReader(async () => ({ Authorization: 'Bearer ' + token }), null, {
         api: hevyEndpoints(this.env).api,
         retryMs: Number(this.env.SCULPT_RETRY_MS) || 1000,
+        raw: true,
       })
       return { pages: await reader.pages(path, pageSize, first, last) }
     } catch (error) {
@@ -155,7 +169,7 @@ export class SculptSession extends DurableObject {
     try {
       const tokens = await exchange(config(this.env), code)
       if (!this.session?.exchanging) return 'invalid'
-      this.ctx.storage.kv.put('session', { tokens, expires: Date.now() + idleLife })
+      this.ctx.storage.kv.put('session', { tokens, tag: randomId().slice(0, 32), expires: Date.now() + idleLife })
       return 'connected'
     } catch {
       await this.disconnect()
@@ -171,6 +185,11 @@ export class SculptSession extends DurableObject {
     if (data.expires - now < idleLife - 60000)
       this.ctx.storage.kv.put('session', { ...data, expires: now + idleLife })
     return true
+  }
+
+  // The tag lets a tab recognise its own saved replay. It grants no access.
+  status() {
+    return this.connected() ? { connected: true, tag: this.session.tag } : { connected: false }
   }
 
   async disconnect() {
@@ -215,7 +234,7 @@ export class SculptSession extends DurableObject {
         let result = await transport.read(...query, access)
         if (result.status === 401) result = await transport.read(...query, await this.access(access))
         if (result.status) throw new HevyError(result.status, 'Hevy request failed')
-        return result.pages
+        return result.pages.map(page => JSON.parse(page))
       }, pagesPerCall)
       if (!this.session?.tokens) return json(401, { error: 'not_connected' })
       return json(200, normalize(rows, zone))
@@ -224,6 +243,7 @@ export class SculptSession extends DurableObject {
         await this.disconnect()
         return json(401, { error: 'expired' }, sessionCookie(''))
       }
+      if (error.status === 429) return json(503, { error: 'unavailable', status: 'busy' })
       return json(502, { error: 'unavailable', status: error.status === 403 ? 'permission' : 'retry' })
     }
   }

@@ -92,6 +92,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 - [x] M3.3j Replace Volume with Active weeks and verify distinct calendar weeks and label fit (D48).
 - [x] M3.3k Balance rising records with attendance, volume and time. Verify dense histories, milestone crossings, spacing, missing data and repeatable playback (D66).
 - [ ] M3.4 Test permission denial, expired sessions, API failure, retry, disconnect and deletion. Inspect logs, caches and session isolation. *All covered locally against the fake, including log scanning and a second-browser check. Real-account behaviour, Hevy-side revocation and hosted caches remain.*
+- [ ] M3.4a Reuse the replay on reload, stop on Hevy’s rate limit and recover from stale sign-in links (D67). *Covered with synthetic data. Verify a long real history on the live Worker.*
 - [ ] M3.5 Verify asset rights and independent branding, then request integration review when authorized. *The [privacy notice and public contact](https://sculpt.denizaa.com/privacy) are live. See the [integration review notes](COMPETITION.md#sculpt-integration-review) for what remains.*
 - [x] M3.5a Enable default-on replay and Hevy connection totals with private access (D64, D65). Verify opt-out, concurrency and persistence after a local Worker restart. Verify the live count, the notice and the off switch at simulated phone and desktop widths. See [usage statistics](M3.md#usage-statistics).
 
@@ -108,6 +109,7 @@ Proposed dates in Istanbul time. The [M2 replay preview](M2.md) is underway alon
 
 ## M5 · Launch and submit · Jan 9–15
 
+- [ ] M5.0 Deploy D67 and D68. Verify the live link preview, credits and the absence of the Cloudflare analytics script.
 - [ ] M5.1 Confirm Hevy approval and public OAuth activation. Let every eligible Hevy user connect without a Sculpt invite list or account cap. From a fresh browser, verify the production URL, consent, private replay and disconnect with an eligible account outside the pre-approval test group. This also verifies the judge flow. Escalate pending review to the organizers early.
 - [ ] M5.2 Finalize name, pitch, test instructions and three sample screenshots. Prepare optional trailer and check repo access requirements.
 - [ ] M5.3 Complete the [competition checklist](COMPETITION.md). Recheck deadlines, permissions, privacy disclosures and the entry form.

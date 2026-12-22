@@ -3,3 +3,11 @@
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   Cross-Origin-Opener-Policy: same-origin
+
+# no-transform stops Cloudflare from adding its analytics script to the pages.
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/credits
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

@@ -33,3 +33,7 @@ To regenerate, save the linked body.glb locally, run `npm ci`, then `node script
 ### Closing summary · December 18, 2026
 
 The four finishing medals reuse the original artwork and 64-frame Rive atlas described above. The flame, barbell and clock use the same project-authored SVG paths as the rising medals. The volume weight is an original SVG path drawn for Sculpt. No additional artwork, runtime or redistribution terms are required.
+
+### Link preview and icons · December 22, 2026
+
+`study/share.png` is a frame of the fictional demo with original text, and `study/touch-icon.png` is the project’s own mark. `node scripts/share.mjs` regenerates both. The preview shows the adapted muscle map, credited on the [credits page](../study/credits.html).

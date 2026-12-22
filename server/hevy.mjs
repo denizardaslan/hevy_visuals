@@ -60,7 +60,7 @@ export function refresh(config, token) {
 }
 
 // credentials() returns request headers; renew() is called once after a 401.
-export function createReader(credentials, renew, { api = endpoints.api, retryMs = retryUnit } = {}) {
+export function createReader(credentials, renew, { api = endpoints.api, retryMs = retryUnit, raw = false } = {}) {
   // Parallel pages share one renewal; each request retries once after it.
   let renewing = null
   async function get(path, attempt = 0, renewed = false) {
@@ -75,17 +75,18 @@ export function createReader(credentials, renew, { api = endpoints.api, retryMs 
       await renewing
       return get(path, attempt, true)
     }
-    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
-      const wait = Math.min(8, Number(res.headers.get('retry-after')) || 2 ** attempt)
+    // A 429 lasts until Hevy's five-minute window ends and has no Retry-After.
+    // The allowance is shared by every visitor, so only retry server errors.
+    if (res.status >= 500 && attempt < 2) {
       await res.body?.cancel()
-      await sleep(wait * retryMs)
+      await sleep(2 ** attempt * retryMs)
       return get(path, attempt + 1, renewed)
     }
     if (!res.ok) {
       await res.body?.cancel()
       throw new HevyError(res.status, 'Hevy request failed')
     }
-    return res.json()
+    return raw ? res.text() : res.json()
   }
 
   async function pages(path, pageSize, first, last) {
@@ -103,6 +104,8 @@ export function createReader(credentials, renew, { api = endpoints.api, retryMs 
 }
 
 export async function readHistory(readPages, batchSize) {
+  // One failed collection ends the load. Stop the others from reading on.
+  let stopped = false
   async function all(path, key, pageSize) {
     // Unverified: an empty collection may answer 404 rather than an empty page.
     const [first] = await readPages(path, pageSize, 1, 1).catch((e) => {
@@ -111,7 +114,7 @@ export async function readHistory(readPages, batchSize) {
     })
     const count = Math.min(2000, Math.max(1, Number(first.page_count) || 1))
     const items = [...(first[key] ?? [])]
-    for (let page = 2; page <= count; page += batchSize) {
+    for (let page = 2; page <= count && !stopped; page += batchSize) {
       const batch = await readPages(path, pageSize, page, Math.min(page + batchSize - 1, count))
       for (const body of batch) items.push(...(body[key] ?? []))
     }
@@ -126,6 +129,9 @@ export async function readHistory(readPages, batchSize) {
       if (e.status === 403) return []
       throw e
     }),
-  ])
+  ]).catch((e) => {
+    stopped = true
+    throw e
+  })
   return { workouts, measurements, templates }
 }

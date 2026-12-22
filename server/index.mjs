@@ -130,7 +130,7 @@ export function createApp(config) {
   }
   function newSession(res) {
     const id = randomBytes(32).toString('base64url')
-    const session = { id, seen: Date.now(), history: new Map() }
+    const session = { id, tag: randomBytes(16).toString('hex'), seen: Date.now(), history: new Map() }
     sessions.set(id, session)
     cookie(res, id)
     return session
@@ -200,6 +200,7 @@ export function createApp(config) {
       }
       const status = error instanceof HevyError ? error.status : 'network'
       console.error('History request failed:', status)
+      if (status === 429) return json(res, 503, { error: 'unavailable', status: 'busy' })
       json(res, 502, { error: 'unavailable', status: error.status === 403 ? 'permission' : 'retry' })
     }
   }
@@ -237,10 +238,7 @@ export function createApp(config) {
     if (!valid) {
       if (config.hostedTest) console.info('Hevy OAuth callback state rejected')
       end(session)
-      return send(res, 403, 'This sign-in link is invalid or has expired. Return to Sculpt and connect again.', {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-store',
-      })
+      return back('invalid')
     }
     const code = url.searchParams.getAll('code')
     if (url.searchParams.has('error') || code.length !== 1) {
@@ -318,6 +316,7 @@ export function createApp(config) {
         mode: config.mode,
         ...(config.recordingHome && { recordingHome: true }),
         connected: Boolean(session?.tokens || session?.apiKey),
+        ...((session?.tokens || session?.apiKey) && { tag: session.tag }),
         ...(config.recording && (session?.tokens || session?.apiKey) && { recording: true }),
       })
     if (url.pathname === '/connect' && config.mode) return connect(req, res)

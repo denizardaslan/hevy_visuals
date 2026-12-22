@@ -32,6 +32,7 @@ const bundle = await build({
 })
 const template = read('index.html')
 const html = (recording ? template.replace('<html lang="en">', `<html lang="en" data-recording="${recording}">`) : template)
+  .replace(/ *<link rel="(canonical|apple-touch-icon)"[^>]+>\n/g, '')
   .replace(
     /<link rel="stylesheet"[^>]+>/,
     () =>

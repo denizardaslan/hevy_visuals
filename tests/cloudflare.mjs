@@ -86,6 +86,10 @@ try {
   assert.equal(demo.status, 200)
   assert.match(demo.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/)
   assert.match(await demo.text(), /href="https:\/\/sculpt\.denizaa\.com\/privacy"/)
+  for (const path of ['/', '/privacy', '/credits'])
+    assert.match((await get(path)).headers.get('Cache-Control'), /no-transform/)
+  assert.match(await (await get('/credits')).text(), /CC BY-SA 4\.0/)
+  assert.equal((await get('/share.png')).headers.get('Content-Type'), 'image/png')
   const privacy = await get('/privacy')
   assert.equal(privacy.status, 200)
   assert.equal(privacy.headers.get('Set-Cookie'), null)
@@ -107,12 +111,25 @@ try {
   const finish = new URL(callback)
   finish.searchParams.set('code', 'good')
   finish.searchParams.set('state', state.replace(/^./, state.startsWith('0') ? '1' : '0'))
-  assert.equal((await get(finish.pathname + finish.search, { headers })).status, 403)
+  assert.equal((await get(finish.pathname + finish.search, { headers })).headers.get('Location'), '/?connect=invalid')
   finish.searchParams.set('state', state)
   const returned = await get(finish.pathname + finish.search, { headers })
   assert.equal(returned.status, 302)
   assert.equal(returned.headers.get('Location'), '/')
-  assert.equal((await get(finish.pathname + finish.search, { headers })).status, 403)
+  assert.equal((await get(finish.pathname + finish.search, { headers })).headers.get('Location'), '/?connect=invalid')
+
+  assert.equal((await get('/api/auth/callback/hevy?code=good&state=x')).headers.get('Location'), '/?connect=invalid')
+  const status = async () => (await get('/api/session', { headers: { ...headers, 'Sec-GPC': '1' } })).json()
+  const { tag } = await status()
+  assert.match(tag, /^[\da-f]{32}$/)
+  assert.equal((await status()).tag, tag)
+  fake.limited = true
+  fake.requests = 0
+  const busy = await get('/api/history', { headers })
+  fake.limited = false
+  assert.equal(busy.status, 503)
+  assert.equal((await busy.json()).status, 'busy')
+  assert.equal(fake.requests, 3)
 
   // Expire the provider token to exercise refresh once across concurrent page requests.
   fake.access.clear()
@@ -172,6 +189,12 @@ try {
     await page.getByRole('button', { name: 'Continue', exact: true }).click()
     await page.getByText('Your Hevy data', { exact: true }).waitFor()
     await assertTotals({ replayOpens: ++replayOpens, hevyConnections: ++hevyConnections })
+    // Reloads use the tab's copy. Disconnect removes it.
+    const requests = fake.requests
+    await page.reload()
+    await page.getByText('Your Hevy data', { exact: true }).waitFor()
+    await assertTotals({ replayOpens: ++replayOpens, hevyConnections })
+    assert.equal(fake.requests, requests)
     await settings.click()
     await page.getByRole('button', { name: 'Turn off' }).click()
     await page.getByText('Usage statistics are off.').waitFor()
@@ -180,6 +203,7 @@ try {
     await page.getByRole('button', { name: 'Connect with Hevy' }).waitFor()
     await page.locator('button#play:not(:disabled)').waitFor()
     assert.deepEqual(await totals(), { replayOpens, hevyConnections })
+    assert.equal(await page.evaluate(() => sessionStorage.length), 0)
     await settings.click()
     await page.getByText('Usage statistics are off.').waitFor()
     await page.getByRole('button', { name: 'Turn on' }).click()

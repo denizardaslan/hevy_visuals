@@ -152,7 +152,7 @@ try {
     assert.equal(await page.locator('#retry').isVisible(), retry, name)
     assert.equal(await page.locator('#watch').isVisible(), true, name)
     await capture(page, phone, name)
-    assert.deepEqual(page.errors.filter((e) => !e.includes('502')), [], name)
+    assert.deepEqual(page.errors.filter((e) => !/50[23]/.test(e)), [], name)
     await page.context().close()
   }
   const full = fake.account
@@ -160,8 +160,17 @@ try {
   fake.account = full
   await scenario('error', () => (fake.failWorkouts = 1000), 'Couldn’t load your history', true)
   fake.failWorkouts = 0
+  await scenario('busy', () => (fake.limited = true), 'Sculpt is busy right now', true)
+  fake.limited = false
   await scenario('declined', () => (fake.decline = true), 'Hevy access was declined', true)
   fake.decline = false
+
+  const stale = await open(phone, '/api/auth/callback/hevy?code=good&state=old')
+  await stale.waitForSelector('#notice:not([hidden])')
+  assert.equal(await text(stale, 'h1'), 'That sign-in link expired')
+  await stale.click('#retry')
+  await stale.waitForSelector('#consent[open]')
+  await stale.context().close()
 
   // Reduced motion with personal data keeps the front view and still plays.
   const still = await open(phone, '/', { reducedMotion: 'reduce' })

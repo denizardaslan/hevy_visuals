@@ -7,6 +7,7 @@ import { createBackdrop, createTotals } from './backdrop.js'
 import { regions } from './regions.js'
 import { createScene } from './scene.js'
 import { setupUsage } from './usage.js'
+import { clearReplay, loadReplay, saveReplay } from './replay-cache.js'
 
 const select = (s) => document.querySelector(s)
 
@@ -29,6 +30,7 @@ if (!syntheticRecording && !fromFile && !offline) {
   }
 }
 if (session?.usage === true) setupUsage()
+if (session && !session.connected) clearReplay()
 const messages = {
   loading: ['Loading your history…', 'Reading workouts and measurements from Hevy.'],
   empty: [
@@ -39,6 +41,10 @@ const messages = {
     'Couldn’t load your history',
     'Hevy didn’t respond. Your history was not changed.',
   ],
+  busy: [
+    'Sculpt is busy right now',
+    'Hevy limits how many histories Sculpt can load at once. Try again in about five minutes.',
+  ],
   permission: [
     'Hevy didn’t allow access',
     'Workouts and body measurements need read permission. Connect again to grant it.',
@@ -46,6 +52,10 @@ const messages = {
   expired: ['Your session ended', 'Connect again to continue.'],
   declined: ['Hevy access was declined', 'Nothing was read from your account.'],
   recording: ['Recording preview unavailable', 'Check the local recording setup and make sure there is a workout after the baseline.'],
+  invalid: [
+    'That sign-in link expired',
+    'If Hevy opened a different browser or app, connect again from this one.',
+  ],
   failed: ['Couldn’t connect to Hevy', 'Nothing was read from your account.'],
 }
 let source
@@ -81,16 +91,19 @@ else if (want) {
   showMessage('loading')
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const res = await fetch('/api/history?' + new URLSearchParams({ tz: zone, ...(recording && { recording: '1' }) }), {
+    const copy = { tag: session.tag, zone }
+    const saved = recording ? null : loadReplay(copy)
+    const res = saved ? null : await fetch('/api/history?' + new URLSearchParams({ tz: zone, ...(recording && { recording: '1' }) }), {
       cache: 'no-store',
     })
-    const body = await res.json().catch(() => ({}))
-    if (res.status === 401) {
+    const body = saved ? { rows: saved } : await res.json().catch(() => ({}))
+    if (res?.status === 401) {
       session.connected = false
       message = 'expired'
-    } else if (!res.ok) message = body.status === 'permission' ? 'permission' : body.status === 'recording' ? 'recording' : 'error'
+    } else if (res && !res.ok) message = ['permission', 'recording', 'busy'].includes(body.status) ? body.status : 'error'
     else if (!body.rows?.length) message = 'empty'
     else {
+      if (!saved && !recording) saveReplay({ ...copy, rows: body.rows })
       source = personalReplay(body.rows)
       tl = recording ? recordingTimeline(source.rows) : timeline(source.rows, { short: !params.has('full') })
       personal = true
@@ -115,9 +128,10 @@ function showMessage(kind) {
   notice.querySelector('span').textContent = text
   const retry = notice.querySelector('#retry')
   retry.hidden = ['loading', 'empty', 'recording'].includes(kind)
-  retry.textContent = kind === 'error' ? 'Try again' : 'Connect again'
+  const reload = kind === 'error' || kind === 'busy'
+  retry.textContent = reload ? 'Try again' : 'Connect again'
   retry.onclick = () =>
-    kind === 'error' ? location.reload() : select('#consent').showModal()
+    reload ? location.reload() : select('#consent').showModal()
   notice.querySelector('#watch').hidden = kind === 'loading'
 }
 
@@ -154,6 +168,7 @@ if (session?.mode) {
     }
     if (params.has('demo')) return location.assign('/')
     account.disabled = true
+    clearReplay()
     await fetch('/api/disconnect', { method: 'POST' }).catch(() => {})
     location.assign('/')
   }
@@ -162,7 +177,10 @@ if (session?.mode) {
   select('#consent-privacy').hidden = session.mode !== 'oauth'
 }
 select('#consent').onclose = () => {
-  if (select('#consent').returnValue === 'continue') location.assign('/connect')
+  if (select('#consent').returnValue === 'continue') {
+    clearReplay()
+    location.assign('/connect')
+  }
 }
 if (message) showMessage(message)
 const play = select('#play'),

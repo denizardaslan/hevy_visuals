@@ -67,13 +67,18 @@ test('a wrong or reused state is rejected', async () => {
   const get = browser()
   const start = await get('/connect')
   const state = new URL(start.headers.get('location')).searchParams.get('state')
-  assert.equal((await get('/api/auth/callback/hevy?code=good&state=forged')).status, 403)
+  const rejected = async (get, state) => {
+    const res = await get(`/api/auth/callback/hevy?code=good&state=${state}`)
+    assert.equal(res.headers.get('location'), '/?connect=invalid')
+    assert.equal((await (await get('/api/session')).json()).connected, false)
+  }
+  await rejected(get, 'forged')
   // The failed attempt consumed the state and the session.
-  assert.equal((await get(`/api/auth/callback/hevy?code=good&state=${state}`)).status, 403)
+  await rejected(get, state)
   // A different browser cannot finish someone else's sign-in.
   const other = browser()
   await other('/connect')
-  assert.equal((await other(`/api/auth/callback/hevy?code=good&state=${state}`)).status, 403)
+  await rejected(other, state)
 })
 
 test('a declined consent returns to the page with a message', async () => {
@@ -159,6 +164,31 @@ test('an API failure offers retry and is not cached', async () => {
   // Transient 5xx responses are retried before giving up.
   fake.failWorkouts = 2
   assert.equal((await get('/api/history?tz=Asia/Tokyo')).status, 200)
+})
+
+test('a rate limit stops the load without retries and reports busy', async () => {
+  const get = browser()
+  await connect(get)
+  fake.limited = true
+  fake.requests = 0
+  const res = await get('/api/history?tz=UTC')
+  fake.limited = false
+  assert.equal(res.status, 503)
+  assert.deepEqual(await res.json(), { error: 'unavailable', status: 'busy' })
+  assert.equal(fake.requests, 3, 'one request per collection')
+  assert.equal((await get('/api/history?tz=UTC')).status, 200)
+})
+
+test('each connection has its own tag for the saved replay', async () => {
+  const get = browser()
+  const tag = async () => (await (await get('/api/session')).json()).tag
+  assert.equal(await tag(), undefined)
+  await connect(get)
+  const first = await tag()
+  assert.match(first, /^[\da-f]{32}$/)
+  assert.equal(await tag(), first)
+  await connect(get)
+  assert.notEqual(await tag(), first)
 })
 
 test('a missing permission is reported as such', async () => {
